@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { loadEnvFile } from 'node:process';
 import pg from 'pg';
-import { analyticsDatabaseUrl } from '../src/analytics/config.js';
+import { analyticsDatabaseOptions, analyticsDatabaseUrl } from '../src/analytics/config.js';
 
 if (process.argv.includes('--bootstrap') && process.env.ANALYTICS_SCHEMA_SETUP !== '1') process.exit(0);
 
@@ -17,7 +17,7 @@ if (!connectionString) {
   process.exit(1);
 }
 
-const client = new pg.Client({ connectionString, connectionTimeoutMillis: 10000 });
+const client = new pg.Client({ ...analyticsDatabaseOptions(), connectionTimeoutMillis: 10000 });
 try {
   await client.connect();
   const schema = await readFile(new URL('./analytics-schema.sql', import.meta.url), 'utf8');
