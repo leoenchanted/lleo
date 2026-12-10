@@ -22,8 +22,9 @@ npm run dev
 ## 启用访问统计
 
 1. 在 Supabase 创建 Free 项目。在项目的 Connect 界面选择 Shared Pooler 的 Transaction 模式，使用它提供的 PostgreSQL 连接地址。 [Supabase 连接文档](https://supabase.com/docs/guides/database/connecting-to-postgres)
-2. 将数据库连接地址保存为本机 `.env.local` 中的 `ANALYTICS_DATABASE_URL`，在仓库根目录运行 `npm run analytics:setup`。也可以在 Supabase 的 SQL Editor 中运行 `scripts/analytics-schema.sql` 初始化专用数据表和限流函数。
-3. 将同一个 `ANALYTICS_DATABASE_URL` 设为 Vercel 的 Production 环境变量，然后重新部署。重启本机后台后，可在「访问统计」中查看线上照片排行。
+2. 在 Vercel 的 Production 环境设置 `ANALYTICS_DATABASE_URL`。如果用 Supabase 集成自动同步了 `SUPABASE_PROJECT_REF` 和 `POSTGRES_URL`，会直接使用同步的连接。
+3. 第一次部署前把 `ANALYTICS_SCHEMA_SETUP` 设为 `1`，让生产构建初始化专用表，然后设回 `0`。也可以在已有数据库连接的本机运行 `npm run analytics:setup`，或在 Supabase 的 SQL Editor 运行 `scripts/analytics-schema.sql`。
+4. 在 Vercel 的 Production 环境和本机 `.env.local` 设置同一个敏感变量 `ANALYTICS_RANKING_TOKEN`。本机再设置 `ANALYTICS_RANKING_URL` 为生产站的 `/api/analytics/ranking` 完整地址，重启后台后即可查看排行。本机也可用 `ANALYTICS_DATABASE_URL` 直接读取同一数据库。
 
 页脚显示今日访客、今日浏览和累计浏览。访客按北京时间当天的随机浏览器标识去重。页脚可见时每 30 秒读取汇总，线上 CDN 会共享查询结果。打开大图计入对应作品的排行。
 

@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import pg from 'pg';
+import { analyticsDatabaseUrl } from './config.js';
 
 const zone = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Asia/Shanghai', dateStyle: 'short' });
 const admitEvent = `admission AS MATERIALIZED (
@@ -12,7 +13,7 @@ const admitEvent = `admission AS MATERIALIZED (
 let pool;
 
 export function analyticsConfigured() {
-  return Boolean(process.env.ANALYTICS_DATABASE_URL);
+  return Boolean(analyticsDatabaseUrl());
 }
 
 export function recordsVisits() {
@@ -24,7 +25,7 @@ export function recordsVisits() {
 function database() {
   if (pool) return pool;
   pool = new pg.Pool({
-    connectionString: process.env.ANALYTICS_DATABASE_URL,
+    connectionString: analyticsDatabaseUrl(),
     max: 2,
     idleTimeoutMillis: 5000,
     connectionTimeoutMillis: 5000,

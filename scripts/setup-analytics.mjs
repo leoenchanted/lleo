@@ -1,6 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import { loadEnvFile } from 'node:process';
 import pg from 'pg';
+import { analyticsDatabaseUrl } from '../src/analytics/config.js';
+
+if (process.argv.includes('--bootstrap') && process.env.ANALYTICS_SCHEMA_SETUP !== '1') process.exit(0);
 
 try {
   loadEnvFile('.env.local');
@@ -8,7 +11,7 @@ try {
   if (error.code !== 'ENOENT') throw error;
 }
 
-const connectionString = process.env.ANALYTICS_DATABASE_URL;
+const connectionString = analyticsDatabaseUrl();
 if (!connectionString) {
   console.error('请先配置 ANALYTICS_DATABASE_URL。');
   process.exit(1);
