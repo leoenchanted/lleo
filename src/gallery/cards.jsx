@@ -13,7 +13,8 @@ function GalleryImage({ image, alt, sizes, className, eager = false, depth = fal
       srcSet={needsSource ? undefined : responsiveSources(image) || undefined}
       data-srcset={needsSource ? responsiveSources(image) : undefined}
       width={image.width} height={image.height} sizes={sizes} alt={alt}
-      loading={eager || depth ? 'eager' : 'lazy'} decoding="async" className={className} />
+      loading={eager || depth ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined}
+      decoding="async" className={className} />
   );
 }
 
@@ -23,15 +24,15 @@ export function AnnualSlide({ photo, index }) {
       data-index={index} data-date={photo.date} data-aura={photo.aura || 'radial-gradient(circle at 65% 45%, rgba(204, 169, 114, 0.16), transparent 65%)'}>
       <div className="w-full max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-center">
         <div className="lg:col-span-8 lg:order-2 flex justify-center lg:justify-end">
-          <button type="button" className="tilt-card frame-bezel depth-frame-size rounded-lg interactive group"
+          <a href={photo.image.url} className="tilt-card frame-bezel depth-frame-size rounded-lg interactive group"
             data-cursor="view" data-cursor-text="EXIF" data-photo-id={photo.id} aria-label={photo.title} tabIndex={index ? -1 : 0}>
             <div className="relative w-full h-full overflow-hidden rounded-[4px] bg-panel">
               <GalleryImage image={photo.image} alt={photo.title}
                 sizes="(min-width: 1536px) min(802px, 83svh, 52vw), (min-width: 1024px) and (max-height: 760px) min(674px, 77svh, 52vw), (min-width: 1024px) min(674px, 82svh, 52vw), (min-width: 768px) min(526px, 64svh), min(calc(100vw - 54px), 51svh)"
-                depth={index > 0} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
+                eager={index === 0} depth={index > 0} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
             </div>
-          </button>
+          </a>
         </div>
         <div className="depth-meta w-full mx-auto lg:col-span-4 lg:order-1">
           <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] lg:grid-cols-[auto_1fr] items-baseline gap-x-2.5 lg:gap-x-3.5 lg:gap-y-2">
@@ -88,7 +89,7 @@ export function PhotoCard({ photo, archive = false, category, deferred = false }
   const year = archive && /^\d{4}$/.test(photo.group) ? photo.group : '';
   const tag = year ? category?.label : photo.tag || category?.label;
   return (
-    <button type="button" className={`${archive ? 'archive-card ' : ''}surface-card rounded-xl overflow-hidden group interactive flex flex-col text-left`}
+    <a href={photo.image.url} className={`${archive ? 'archive-card ' : ''}surface-card rounded-xl overflow-hidden group interactive flex flex-col text-left`}
       data-type={photo.categoryId || ''} data-photo-id={photo.id} data-cursor="view"
       data-cursor-text={archive ? category?.id === 'motion' ? 'PLAY' : 'VIEW' : 'EXIF'}>
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-panel">
@@ -108,6 +109,6 @@ export function PhotoCard({ photo, archive = false, category, deferred = false }
         </div>
         <span className="font-mono text-[10px] tracking-[0.2em] text-dim">{photo.date}</span>
       </div>
-    </button>
+    </a>
   );
 }

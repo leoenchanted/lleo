@@ -34,15 +34,6 @@ export default async function GalleryPage() {
       <div id="grain-layer"></div>
       <div id="cursor" aria-hidden="true"><span id="cursor-text">VIEW</span></div>
 
-      {/* Preloader */}
-      <div id="preloader" aria-hidden="true" className="fixed inset-0 h-[100svh] z-[100] bg-base flex flex-col items-center justify-center">
-        <div className="font-display italic text-2xl tracking-[0.25em] text-dim mb-3">lleo</div>
-        <div id="preloader-num" className="font-display text-6xl font-light tracking-widest text-ink">00</div>
-        <div className="w-32 h-[1px] bg-white/10 mt-5 overflow-hidden">
-          <div id="preloader-bar" className="h-full w-0 bg-brass"></div>
-        </div>
-      </div>
-
       {/* Top Navigation (Hidden on Hero, reveals on scroll) */}
       <header id="navbar" inert className="fixed top-0 left-0 right-0 z-50 px-5 sm:px-10 lg:px-16 xl:px-24 py-3 md:py-3.5 bg-base/90 border-b border-white/10 flex items-center justify-between">
         <a href="#hero" className="nav-link flex items-center gap-3" data-cursor="pointer">
@@ -376,7 +367,6 @@ export default async function GalleryPage() {
             : <p className="text-dim">此合集暂无照片</p>}
         </div>
       ))}
-      <noscript><style>{'#preloader, #cursor { display: none } body, a, button { cursor: auto !important }'}</style></noscript>
       <GalleryMotion details={details} analyticsEnabled={trackingEnabled} />
     </>
   );

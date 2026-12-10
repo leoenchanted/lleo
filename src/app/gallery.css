@@ -17,7 +17,7 @@ html, body {
 ::-webkit-scrollbar-thumb { background: rgba(244, 242, 237, 0.2); }
 
 @media (min-width: 1024px) and (pointer: fine) {
-  body, a, button, .interactive { cursor: none !important; }
+  .gallery-custom-cursor :is(body, a, button, .interactive) { cursor: none !important; }
 }
 
 #webgl-stage {
@@ -125,7 +125,7 @@ html, body {
   transition: opacity 0.18s ease;
 }
 #cursor.is-view #cursor-text { opacity: 1; }
-@media (min-width: 1024px) and (pointer: fine) { #cursor { display: flex; } }
+@media (min-width: 1024px) and (pointer: fine) { .gallery-custom-cursor #cursor { display: flex; } }
 
 .hero-year {
   font-size: clamp(4.25rem, 16vw, 5.8rem);
@@ -205,6 +205,5 @@ html, body {
 .gallery-reduced-motion { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: reduce) {
-  #preloader { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

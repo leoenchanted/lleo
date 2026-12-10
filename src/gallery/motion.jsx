@@ -55,7 +55,7 @@ function initDepth({ listen, scrollTo, reduced }) {
       const selected = i === index;
       item.style.pointerEvents = selected ? 'auto' : 'none';
       item.inert = !selected;
-      item.querySelector('button').tabIndex = selected ? 0 : -1;
+      item.querySelector('[data-photo-id]').tabIndex = selected ? 0 : -1;
       ruler[i].classList.toggle('bg-brass', selected);
       ruler[i].classList.toggle('text-base', selected);
       ruler[i].classList.toggle('text-dim', !selected);
@@ -131,7 +131,13 @@ function initDesktopPointer(stage, reduced) {
     cursor.classList.toggle('is-pointer', Boolean(target && !view));
     if (view) label.textContent = target.dataset.cursorText || 'VIEW';
   });
-  if (reduced) return () => controller.abort();
+  document.documentElement.classList.add('gallery-custom-cursor');
+  const cleanup = () => {
+    controller.abort();
+    document.documentElement.classList.remove('gallery-custom-cursor');
+    stage.mouseX = stage.mouseY = 0;
+  };
+  if (reduced) return cleanup;
   all('.tilt-card').forEach((card) => {
     const rotateX = gsap.quickTo(card, 'rotateX', { duration: 0.35, ease: 'power2.out' });
     const rotateY = gsap.quickTo(card, 'rotateY', { duration: 0.35, ease: 'power2.out' });
@@ -143,10 +149,7 @@ function initDesktopPointer(stage, reduced) {
     });
     listen(card, 'mouseleave', () => { rotateX(0); rotateY(0); });
   });
-  return () => {
-    controller.abort();
-    stage.mouseX = stage.mouseY = 0;
-  };
+  return cleanup;
 }
 
 function initPhotoPager(grid, more, listen, { initial = [], onChange } = {}) {
@@ -300,9 +303,11 @@ function initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabl
       return;
     }
 
-    const button = event.target.closest('[data-photo-id]');
-    const photo = photographs.get(button?.dataset.photoId);
-    if (!photo || stack.at(-1)?.dialog === lightbox) return;
+    const opener = event.target.closest('[data-photo-id]');
+    const photo = photographs.get(opener?.dataset.photoId);
+    if (!photo || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (stack.at(-1)?.dialog === lightbox) return;
     const { image } = photo;
     img.alt = photo.title;
     const aspectRatio = image.width / image.height;
@@ -314,7 +319,7 @@ function initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabl
     }
     description.textContent = photo.description || '';
     description.hidden = !photo.description;
-    show(lightbox, button, get('lb-close'), 0.25);
+    show(lightbox, opener, get('lb-close'), 0.25);
     if (analyticsEnabled) trackPhotoOpen(photo.id);
     if (!reduced) gsap.fromTo(img, { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'power3.out', overwrite: true });
   });
@@ -355,24 +360,9 @@ function initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabl
 }
 
 function intro(reduced) {
-  const preloader = get('preloader');
-  if (reduced) {
-    gsap.set(preloader, { autoAlpha: 0 });
-    return;
-  }
-  const counter = { value: 0 };
+  if (reduced || window.scrollY > 0 || performance.now() > 900) return;
   gsap.timeline()
-    .to(counter, {
-      value: 100, duration: 0.75, ease: 'power2.inOut',
-      onUpdate: () => {
-        const percent = Math.round(counter.value);
-        get('preloader-num').textContent = String(percent).padStart(2, '0');
-        get('preloader-bar').style.width = `${percent}%`;
-      },
-    })
-    .to(preloader, { yPercent: -100, duration: 0.7, ease: 'power4.inOut' })
-    .set(preloader, { visibility: 'hidden' })
-    .from('.hero-reveal', { yPercent: 110, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power4.out' }, '-=0.35')
+    .from('.hero-reveal', { yPercent: 110, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power4.out' })
     .from('.hero-fade', { opacity: 0, y: 14, duration: 0.65, stagger: 0.08, ease: 'power2.out' }, '-=0.5');
 }
 
