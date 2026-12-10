@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.admin/
+.env*
+.vercel/
+.DS_Store
+._*
+*.log
+*.tmp
+.next-local/
+/local/

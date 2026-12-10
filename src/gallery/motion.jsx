@@ -1,0 +1,477 @@
+'use client';
+
+import { useEffect } from 'react';
+import { gsap } from 'gsap';
+import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import { Flip } from 'gsap/dist/Flip';
+import Lenis from 'lenis';
+
+const get = (id) => document.getElementById(id);
+const all = (selector) => [...document.querySelectorAll(selector)];
+const wideNavigation = '(min-width: 768px)';
+const desktopPointer = '(min-width: 1024px) and (pointer: fine)';
+
+function textureGrain() {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 128;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  const pixels = ctx.createImageData(128, 128);
+  for (let offset = 0; offset < pixels.data.length; offset += 4) {
+    const value = Math.random() * 255 | 0;
+    pixels.data.set([value, value, value, 255], offset);
+  }
+  ctx.putImageData(pixels, 0, 0);
+  get('grain-layer').style.backgroundImage = `url(${canvas.toDataURL()})`;
+}
+
+function initDepth({ listen, scrollTo, reduced }) {
+  const slides = all('.depth-slide');
+  if (!slides.length) return;
+  const ruler = all('.ruler-btn');
+  const track = get('depth-ruler');
+  const aura = get('ambient-aura');
+  let active = -1;
+
+  function select(index) {
+    if (active === index) return;
+    active = index;
+    const slide = slides[index];
+    get('depth-idx').textContent = String(index + 1).padStart(2, '0');
+    get('depth-month-top').textContent = slide.dataset.date;
+    aura.style.background = slide.dataset.aura;
+
+    slides.forEach((item, i) => {
+      const selected = i === index;
+      item.style.pointerEvents = selected ? 'auto' : 'none';
+      item.inert = !selected;
+      item.querySelector('button').tabIndex = selected ? 0 : -1;
+      ruler[i].classList.toggle('bg-brass', selected);
+      ruler[i].classList.toggle('text-base', selected);
+      ruler[i].classList.toggle('text-dim', !selected);
+      ruler[i].setAttribute('aria-pressed', String(selected));
+      if (Math.abs(i - index) > 1) return;
+      const img = item.querySelector('img[data-src]');
+      if (img) {
+        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+        img.src = img.dataset.src;
+        delete img.dataset.src;
+      }
+    });
+    const left = ruler[index].offsetLeft - ruler[0].offsetLeft;
+    const right = left + ruler[index].offsetWidth;
+    if (left < track.scrollLeft) track.scrollLeft = left;
+    else if (right > track.scrollLeft + track.clientWidth) track.scrollLeft = right - track.clientWidth;
+  }
+
+  slides.forEach((slide, index) => {
+    gsap.set(slide, index === 0
+      ? { opacity: 1, scale: 1, y: 0, zIndex: 10 }
+      : { opacity: 0, scale: 1.12, y: 55, zIndex: 10 + index });
+  });
+  select(0);
+  let trigger;
+  if (slides.length > 1 && !reduced) {
+    const timeline = gsap.timeline({
+      scrollTrigger: {
+        trigger: '#annual-2026',
+        start: 'top top',
+        end: () => `+=${slides.length * (matchMedia(wideNavigation).matches ? 880 : 680)}`,
+        pin: true,
+        scrub: 0.8,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+        onUpdate: ({ progress }) => select(Math.round(progress * (slides.length - 1))),
+      },
+    });
+    trigger = timeline.scrollTrigger;
+    slides.slice(0, -1).forEach((slide, index) => {
+      const start = index * 1.4 + 0.25;
+      timeline.to(slide, { scale: 0.82, y: -38, opacity: 0, duration: 1, ease: 'power2.inOut', force3D: true }, start);
+      timeline.to(slides[index + 1], { scale: 1, y: 0, opacity: 1, duration: 1, ease: 'power2.inOut', force3D: true }, start + 0.14);
+    });
+  }
+
+  ruler.forEach((button, index) => {
+    listen(button, 'click', () => {
+      if (trigger) {
+        scrollTo(trigger.start + index / (slides.length - 1) * (trigger.end - trigger.start));
+      } else {
+        select(index);
+        slides.forEach((slide, i) => gsap.set(slide, { opacity: Number(i === index), scale: 1, y: 0 }));
+      }
+    });
+  });
+}
+
+function initDesktopPointer(stage, reduced) {
+  const controller = new AbortController();
+  const listen = (target, event, handler) => target.addEventListener(event, handler, { signal: controller.signal });
+  const cursor = get('cursor');
+  const label = get('cursor-text');
+  const moveX = gsap.quickTo(cursor, 'x', { duration: reduced ? 0 : 0.16, ease: 'power3.out' });
+  const moveY = gsap.quickTo(cursor, 'y', { duration: reduced ? 0 : 0.16, ease: 'power3.out' });
+  gsap.set(cursor, { xPercent: -50, yPercent: -50 });
+  listen(window, 'mousemove', ({ clientX, clientY }) => {
+    moveX(clientX);
+    moveY(clientY);
+    if (!reduced && stage.isVisible) {
+      stage.mouseX = (clientX / window.innerWidth - 0.5) * 2;
+      stage.mouseY = (clientY / window.innerHeight - 0.5) * 2;
+    }
+  });
+  listen(document, 'mouseover', (event) => {
+    const target = event.target.closest('[data-cursor]');
+    const view = target?.dataset.cursor === 'view';
+    cursor.classList.toggle('is-view', view);
+    cursor.classList.toggle('is-pointer', Boolean(target && !view));
+    if (view) label.textContent = target.dataset.cursorText || 'VIEW';
+  });
+  if (reduced) return () => controller.abort();
+  all('.tilt-card').forEach((card) => {
+    const rotateX = gsap.quickTo(card, 'rotateX', { duration: 0.35, ease: 'power2.out' });
+    const rotateY = gsap.quickTo(card, 'rotateY', { duration: 0.35, ease: 'power2.out' });
+    gsap.set(card, { transformPerspective: 1000 });
+    listen(card, 'mousemove', (event) => {
+      const { left, top, width, height } = card.getBoundingClientRect();
+      rotateX(((event.clientY - top) / height - 0.5) * -5);
+      rotateY(((event.clientX - left) / width - 0.5) * 5);
+    });
+    listen(card, 'mouseleave', () => { rotateX(0); rotateY(0); });
+  });
+  return () => {
+    controller.abort();
+    stage.mouseX = stage.mouseY = 0;
+  };
+}
+
+function initFilters({ listen, reduced }) {
+  const buttons = all('.filter-btn');
+  const cards = all('.archive-card');
+  function apply(filter) {
+    buttons.forEach((button) => {
+      const selected = button.dataset.filter === filter;
+      button.setAttribute('aria-pressed', String(selected));
+      ['bg-ink', 'text-base'].forEach((style) => button.classList.toggle(style, selected));
+      ['border', 'border-white/15', 'text-ink/75', 'hover:border-white/40'].forEach((style) => button.classList.toggle(style, !selected));
+    });
+    get('grain-layer').classList.toggle('boost', filter === 'film');
+    const state = reduced || !cards.length ? null : Flip.getState(cards);
+    let visible = 0;
+    cards.forEach((card) => {
+      const shown = filter === 'all' || card.dataset.type === filter;
+      card.style.display = shown ? 'flex' : 'none';
+      visible += Number(shown);
+    });
+    get('archive-empty').hidden = visible > 0;
+    if (state) Flip.from(state, {
+      duration: 0.55, scale: true, ease: 'power3.inOut', stagger: 0.025,
+      onComplete: () => ScrollTrigger.refresh(),
+    });
+    else ScrollTrigger.refresh();
+  }
+  buttons.forEach((button) => listen(button, 'click', () => apply(button.dataset.filter)));
+  return apply;
+}
+
+function initDialogs(details, { listen, lenis, reduced, navigate }) {
+  const photographs = new Map(details.map((photo) => [photo.id, photo]));
+  const menu = get('mobile-menu');
+  const menuToggle = get('mobile-menu-toggle');
+  const menuClose = get('mobile-menu-close');
+  const desktopNavigation = matchMedia(wideNavigation);
+  const year = get('year-modal');
+  const lightbox = get('lightbox');
+  const img = get('lb-img');
+  const hud = get('lb-hud');
+  const hudButton = get('lb-hud-btn');
+  const description = get('lb-description');
+  const stack = [];
+  const originalOverflow = document.body.style.overflow;
+
+  function show(dialog, opener, button, duration) {
+    stack.push({ dialog, opener });
+    lenis?.stop();
+    document.body.style.overflow = 'hidden';
+    dialog.classList.remove('hidden');
+    dialog.classList.add('flex');
+    if (dialog === menu) menuToggle.setAttribute('aria-expanded', 'true');
+    gsap.fromTo(dialog, { opacity: 0 }, { opacity: 1, duration: reduced ? 0 : duration, overwrite: true });
+    button.focus({ preventScroll: true });
+  }
+
+  function close(duration, afterClose) {
+    const entry = stack.at(-1);
+    if (!entry || entry.closing) return;
+    entry.closing = true;
+    gsap.to(entry.dialog, {
+      opacity: 0, duration: reduced ? 0 : duration, overwrite: true,
+      onComplete: () => {
+        entry.dialog.classList.add('hidden');
+        entry.dialog.classList.remove('flex');
+        if (entry.dialog === menu) menuToggle.setAttribute('aria-expanded', 'false');
+        stack.pop();
+        if (!stack.length) {
+          document.body.style.overflow = originalOverflow;
+          lenis?.start();
+        }
+        if (afterClose) afterClose();
+        else if (entry.dialog === menu && desktopNavigation.matches) get('navbar').querySelector('a').focus({ preventScroll: true });
+        else entry.opener.focus({ preventScroll: true });
+      },
+    });
+  }
+
+  listen(menuToggle, 'click', () => {
+    if (!stack.length) show(menu, menuToggle, menuClose, 0.25);
+  });
+  listen(menuClose, 'click', () => close(0.2));
+  listen(desktopNavigation, 'change', () => {
+    if (desktopNavigation.matches && stack.at(-1)?.dialog === menu) close(0);
+  });
+  listen(menu, 'click', (event) => {
+    const link = event.target.closest('a[href]');
+    if (!link) return;
+    event.preventDefault();
+    close(0.2, () => navigate(link, true));
+  });
+
+  listen(document, 'click', (event) => {
+    const yearButton = event.target.closest('[data-year-open]');
+    if (yearButton) {
+      const value = yearButton.dataset.yearOpen;
+      const collection = get(`collection-${value}`);
+      get('ym-year').textContent = value;
+      get('ym-title').textContent = collection.dataset.title;
+      get('ym-grid').replaceChildren(...Array.from(collection.children, (card) => card.cloneNode(true)));
+      show(year, yearButton, get('ym-close'), 0.3);
+      return;
+    }
+
+    const button = event.target.closest('[data-photo-id]');
+    const photo = photographs.get(button?.dataset.photoId);
+    if (!photo) return;
+    const { image } = photo;
+    img.alt = photo.title;
+    const aspectRatio = image.width / image.height;
+    img.sizes = `(min-width: 768px) min(calc(100vw - 64px), ${Math.round(aspectRatio * 66)}svh, 1152px), min(calc(100vw - 32px), ${Math.round(aspectRatio * 58)}svh)`;
+    img.srcset = (image.sources || []).map(({ url, width }) => `${url} ${width}w`).join(', ');
+    img.src = image.url;
+    for (const field of ['tag', 'date', 'title', 'location', 'camera', 'lens', 'settings']) {
+      get(`lb-${field}`).textContent = photo[field] || '';
+    }
+    description.textContent = photo.description || '';
+    description.hidden = !photo.description;
+    show(lightbox, button, get('lb-close'), 0.25);
+    if (!reduced) gsap.fromTo(img, { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'power3.out', overwrite: true });
+  });
+
+  listen(get('ym-close'), 'click', () => close(0.22));
+  listen(get('lb-close'), 'click', () => close(0.2));
+  listen(lightbox, 'click', (event) => { if (event.target === lightbox) close(0.2); });
+  listen(hudButton, 'click', () => {
+    const on = hudButton.getAttribute('aria-pressed') === 'false';
+    hudButton.setAttribute('aria-pressed', String(on));
+    hudButton.textContent = on ? 'EXIF: ON' : 'EXIF: OFF';
+    hud.style.opacity = on ? '1' : '0';
+    hud.setAttribute('aria-hidden', String(!on));
+  });
+  listen(window, 'keydown', (event) => {
+    const current = stack.at(-1)?.dialog;
+    if (!current) return;
+    if (event.key === 'Escape') {
+      close(current === lightbox ? 0.2 : 0.22);
+    } else if (event.key === 'Tab') {
+      const controls = [...current.querySelectorAll('a[href], button:not([disabled])')];
+      const first = controls[0];
+      const last = controls.at(-1);
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+  return () => {
+    gsap.killTweensOf([menu, year, lightbox, img]);
+    menuToggle.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = originalOverflow;
+  };
+}
+
+function intro(reduced) {
+  const preloader = get('preloader');
+  if (reduced) {
+    gsap.set(preloader, { autoAlpha: 0 });
+    return;
+  }
+  const counter = { value: 0 };
+  gsap.timeline()
+    .to(counter, {
+      value: 100, duration: 0.75, ease: 'power2.inOut',
+      onUpdate: () => {
+        const percent = Math.round(counter.value);
+        get('preloader-num').textContent = String(percent).padStart(2, '0');
+        get('preloader-bar').style.width = `${percent}%`;
+      },
+    })
+    .to(preloader, { yPercent: -100, duration: 0.7, ease: 'power4.inOut' })
+    .set(preloader, { visibility: 'hidden' })
+    .from('.hero-reveal', { yPercent: 110, opacity: 0, duration: 0.85, stagger: 0.1, ease: 'power4.out' }, '-=0.35')
+    .from('.hero-fade', { opacity: 0, y: 14, duration: 0.65, stagger: 0.08, ease: 'power2.out' }, '-=0.5');
+}
+
+export function GalleryMotion({ details }) {
+  useEffect(() => {
+    gsap.registerPlugin(ScrollTrigger, Flip);
+    // Refresh using the stable canvas height, so browser chrome movement doesn't re-pin the gallery.
+    ScrollTrigger.config({ autoRefreshEvents: 'visibilitychange,DOMContentLoaded,load' });
+    const controller = new AbortController();
+    const { signal } = controller;
+    const listen = (target, event, handler) => target.addEventListener(event, handler, { signal });
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lenis = reduced ? null : new Lenis({
+      duration: 1.1,
+      easing: (time) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
+      smoothWheel: true,
+    });
+    const animateScroll = (time) => lenis.raf(time * 1000);
+    if (lenis) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(animateScroll);
+    }
+    const scrollTo = (target, duration = 1.1) => {
+      if (lenis) lenis.scrollTo(target, { duration });
+      else if (typeof target === 'number') window.scrollTo(0, target);
+      else target.scrollIntoView();
+    };
+    const stage = { scrollProgress: 0, isVisible: true, mouseX: 0, mouseY: 0, apertureOpen: 0.35 };
+    const canvas = get('webgl-stage');
+    const desktopMedia = gsap.matchMedia();
+    let cleanDialogs;
+    let resizeTimer;
+    let viewportWidth = window.innerWidth;
+    let viewportHeight = canvas.clientHeight || window.innerHeight;
+    listen(window, 'resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        const width = window.innerWidth;
+        const height = canvas.clientHeight || window.innerHeight;
+        if (width === viewportWidth && height === viewportHeight) return;
+        viewportWidth = width;
+        viewportHeight = height;
+        ScrollTrigger.refresh();
+      }, 200);
+    });
+    textureGrain();
+
+    const context = gsap.context(() => {
+      const nav = get('navbar');
+      const rail = get('main-rail');
+
+      let lensRequested = false;
+      function updateLens(progress) {
+        stage.scrollProgress = reduced ? 0 : progress;
+        stage.isVisible = progress < 0.99;
+        canvas.style.visibility = stage.isVisible ? 'visible' : 'hidden';
+        if (!stage.isVisible) return;
+        stage.wake?.();
+        if (lensRequested) return;
+        lensRequested = true;
+        import('./lens').then(async ({ initLens }) => {
+          const fonts = ['400 22px "Space Mono"', '700 24px "Space Mono"'];
+          await Promise.allSettled(fonts.map((font) => document.fonts.load(font)));
+          if (!signal.aborted) initLens(canvas, stage, signal, reduced);
+        }).catch(() => { canvas.hidden = true; });
+      }
+      const heroTrigger = ScrollTrigger.create({
+        trigger: '#hero', start: 'top top', end: 'bottom top',
+        onUpdate: ({ progress }) => updateLens(progress),
+      });
+      updateLens(heroTrigger.progress);
+      initDepth({ listen, scrollTo, reduced });
+      const annual = get('annual-2026');
+      const annualRange = annual.parentElement.classList.contains('pin-spacer') ? annual.parentElement : annual;
+      function revealNavigation(visible) {
+        for (const item of [nav, rail]) {
+          item.classList.toggle('is-visible', visible);
+          item.inert = !visible;
+        }
+      }
+      ScrollTrigger.create({
+        trigger: annualRange,
+        start: 'top 1px',
+        onEnter: () => revealNavigation(true),
+        onLeaveBack: () => revealNavigation(false),
+        onRefresh: (trigger) => revealNavigation(trigger.scroll() >= trigger.start),
+      });
+      const aura = get('ambient-aura');
+      ScrollTrigger.create({
+        trigger: annualRange, start: 'top 60%', end: 'bottom 20%',
+        onToggle: ({ isActive }) => { aura.style.opacity = isActive ? '1' : '0'; },
+      });
+      const railItems = all('.rail-item');
+      railItems.forEach(({ dataset: { section } }) => {
+        ScrollTrigger.create({
+          trigger: section === annual.id ? annualRange : get(section), start: 'top 50%', end: 'bottom 50%',
+          onToggle: ({ isActive }) => {
+            if (!isActive) return;
+            railItems.forEach((item) => {
+              const active = item.dataset.section === section;
+              const dot = item.querySelector('.rail-dot');
+              const label = item.querySelector('.rail-label');
+              ['bg-brass', 'border-brass', 'scale-125'].forEach((style) => dot.classList.toggle(style, active));
+              label.classList.toggle('text-ink', active);
+              label.classList.toggle('text-dim', !active);
+            });
+          },
+        });
+      });
+
+      if (!reduced) {
+        for (const [selector, grid, y, duration, stagger, start] of [
+          ['.past-year-card', '#past-years-grid', 40, 0.8, 0.14, 'top 84%'],
+          ['.archive-card', '#archive-grid', 36, 0.7, 0.07, 'top 85%'],
+        ]) {
+          if (document.querySelector(selector)) gsap.from(selector, {
+            y, opacity: 0, duration, stagger, ease: 'power3.out', force3D: true,
+            scrollTrigger: { trigger: grid, start, once: true },
+          });
+        }
+      }
+
+      const apply = initFilters({ listen, reduced });
+      function navigate(link, focusTarget = false) {
+        const target = get(link.hash.slice(1));
+        if (!target) return;
+        if (link.dataset.jumpFilter) apply(link.dataset.jumpFilter);
+        if (focusTarget) target.focus({ preventScroll: true });
+        scrollTo(target === annual ? annualRange : target);
+      }
+      all('.nav-link:not(#mobile-menu .nav-link)').forEach((link) => listen(link, 'click', (event) => {
+        event.preventDefault();
+        navigate(link);
+      }));
+      listen(get('back-top'), 'click', () => scrollTo(0, 1.2));
+      cleanDialogs = initDialogs(details, { listen, lenis, reduced, navigate });
+      desktopMedia.add(desktopPointer, () => initDesktopPointer(stage, reduced));
+      intro(reduced);
+    });
+
+    return () => {
+      controller.abort();
+      clearTimeout(resizeTimer);
+      cleanDialogs?.();
+      desktopMedia.revert();
+      context.revert();
+      if (lenis) {
+        gsap.ticker.remove(animateScroll);
+        lenis.destroy();
+      }
+    };
+  }, [details]);
+
+  return null;
+}
