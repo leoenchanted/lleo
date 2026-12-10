@@ -69,165 +69,42 @@
     },
     {
       "id": "y26-02",
-      "date": "2026.03",
-      "title": "雨夜新宿",
-      "location": "TOKYO",
-      "camera": "CONTAX G2",
-      "lens": "45mm f/2 · CineStill 800T",
-      "settings": "f/2.0 · 1/60s · ISO 800",
+      "date": "2026.02",
+      "title": "晨日",
+      "location": "SHENZHEN",
+      "camera": "Realme GT8 Pro",
+      "lens": "",
+      "settings": "",
       "aura": "radial-gradient(circle at 65% 45%, rgba(195, 42, 78, 0.22) 0%, rgba(6, 6, 8, 0) 65%)",
       "group": "2026",
       "image": {
-        "url": "/photos/demo-1503899036084-c55cdd92da26-1200.webp",
-        "width": 1200,
-        "height": 1800,
+        "url": "/photos/6bf4b1d2-fd2e-4275-9c2f-2bb66db74c4f-2560.webp",
+        "width": 2560,
+        "height": 1972,
         "sources": [
           {
-            "url": "/photos/demo-1503899036084-c55cdd92da26-480.webp",
+            "url": "/photos/6bf4b1d2-fd2e-4275-9c2f-2bb66db74c4f-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1503899036084-c55cdd92da26-960.webp",
+            "url": "/photos/6bf4b1d2-fd2e-4275-9c2f-2bb66db74c4f-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1503899036084-c55cdd92da26-1200.webp",
-            "width": 1200
+            "url": "/photos/6bf4b1d2-fd2e-4275-9c2f-2bb66db74c4f-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/6bf4b1d2-fd2e-4275-9c2f-2bb66db74c4f-2560.webp",
+            "width": 2560
           }
-        ]
-      }
-    },
-    {
-      "id": "y26-03",
-      "date": "2026.05",
-      "title": "松林晨雾",
-      "location": "YUNNAN",
-      "camera": "SONY A7M4",
-      "lens": "35mm f/1.4 GM",
-      "settings": "f/2.8 · 1/250s · ISO 200",
-      "aura": "radial-gradient(circle at 65% 45%, rgba(28, 128, 86, 0.22) 0%, rgba(6, 6, 8, 0) 65%)",
-      "group": "2026",
-      "image": {
-        "url": "/photos/demo-1448375240586-882707db888b-1800.webp",
-        "width": 1800,
-        "height": 1200,
-        "sources": [
-          {
-            "url": "/photos/demo-1448375240586-882707db888b-480.webp",
-            "width": 480
-          },
-          {
-            "url": "/photos/demo-1448375240586-882707db888b-960.webp",
-            "width": 960
-          },
-          {
-            "url": "/photos/demo-1448375240586-882707db888b-1440.webp",
-            "width": 1440
-          },
-          {
-            "url": "/photos/demo-1448375240586-882707db888b-1800.webp",
-            "width": 1800
-          }
-        ]
-      }
-    },
-    {
-      "id": "y26-04",
-      "date": "2026.07",
-      "title": "湘南潮汐",
-      "location": "KAMAKURA",
-      "camera": "RICOH GR IIIx",
-      "lens": "40mm eq. f/2.8",
-      "settings": "f/4.0 · 1/1250s · ISO 100",
-      "aura": "radial-gradient(circle at 65% 45%, rgba(205, 118, 38, 0.22) 0%, rgba(6, 6, 8, 0) 65%)",
-      "group": "2026",
-      "image": {
-        "url": "/photos/demo-1507525428034-b723cf961d3e-1800.webp",
-        "width": 1800,
-        "height": 1197,
-        "sources": [
-          {
-            "url": "/photos/demo-1507525428034-b723cf961d3e-480.webp",
-            "width": 480
-          },
-          {
-            "url": "/photos/demo-1507525428034-b723cf961d3e-960.webp",
-            "width": 960
-          },
-          {
-            "url": "/photos/demo-1507525428034-b723cf961d3e-1440.webp",
-            "width": 1440
-          },
-          {
-            "url": "/photos/demo-1507525428034-b723cf961d3e-1800.webp",
-            "width": 1800
-          }
-        ]
-      }
-    },
-    {
-      "id": "y26-05",
-      "date": "2026.10",
-      "title": "沙丘光影",
-      "location": "DUNHUANG",
-      "camera": "SONY A7M4",
-      "lens": "85mm f/1.4 GM",
-      "settings": "f/5.6 · 1/800s · ISO 100",
-      "aura": "radial-gradient(circle at 65% 45%, rgba(188, 112, 42, 0.24) 0%, rgba(6, 6, 8, 0) 65%)",
-      "group": "2026",
-      "image": {
-        "url": "/photos/demo-1509316975850-ff9c5deb0cd9-1200.webp",
-        "width": 1200,
-        "height": 1800,
-        "sources": [
-          {
-            "url": "/photos/demo-1509316975850-ff9c5deb0cd9-480.webp",
-            "width": 480
-          },
-          {
-            "url": "/photos/demo-1509316975850-ff9c5deb0cd9-960.webp",
-            "width": 960
-          },
-          {
-            "url": "/photos/demo-1509316975850-ff9c5deb0cd9-1200.webp",
-            "width": 1200
-          }
-        ]
-      }
-    },
-    {
-      "id": "y26-06",
-      "date": "2026.12",
-      "title": "冬日镜湖",
-      "location": "BANFF",
-      "camera": "SONY A7M4",
-      "lens": "35mm f/1.4 GM",
-      "settings": "f/8.0 · 1/320s · ISO 100",
-      "aura": "radial-gradient(circle at 65% 45%, rgba(70, 115, 180, 0.22) 0%, rgba(6, 6, 8, 0) 65%)",
-      "group": "2026",
-      "image": {
-        "url": "/photos/demo-1464822759023-fed622ff2c3b-1800.webp",
-        "width": 1800,
-        "height": 1200,
-        "sources": [
-          {
-            "url": "/photos/demo-1464822759023-fed622ff2c3b-480.webp",
-            "width": 480
-          },
-          {
-            "url": "/photos/demo-1464822759023-fed622ff2c3b-960.webp",
-            "width": 960
-          },
-          {
-            "url": "/photos/demo-1464822759023-fed622ff2c3b-1440.webp",
-            "width": 1440
-          },
-          {
-            "url": "/photos/demo-1464822759023-fed622ff2c3b-1800.webp",
-            "width": 1800
-          }
-        ]
-      }
+        ],
+        "inputBytes": 3647354,
+        "outputBytes": 514508
+      },
+      "categoryId": "motion",
+      "description": "和朋友早起去大梅沙的早上，很美的景和日出和人",
+      "tag": ""
     },
     {
       "id": "y25-01",
@@ -669,5 +546,12 @@
         ]
       }
     }
-  ]
+  ],
+  "contacts": {
+    "email": "lleo@leoenchanted.top",
+    "instagram": "",
+    "xiaohongshu": "",
+    "bilibili": "",
+    "website": "https://www.leoenchanted.top/"
+  }
 }
