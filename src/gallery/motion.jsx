@@ -41,6 +41,7 @@ function textureGrain() {
 function initDepth({ listen, scrollTo, reduced, signal }) {
   const slides = all('.depth-slide');
   if (!slides.length) return;
+  const frames = slides.map((slide) => slide.querySelector('.depth-visual'));
   const ruler = all('.ruler-btn');
   const track = get('depth-ruler');
   const aura = get('ambient-aura');
@@ -63,7 +64,6 @@ function initDepth({ listen, scrollTo, reduced, signal }) {
 
     slides.forEach((item, i) => {
       const selected = i === index;
-      item.style.pointerEvents = selected ? 'auto' : 'none';
       item.inert = !selected;
       item.querySelector('[data-photo-id]').tabIndex = selected ? 0 : -1;
       ruler[i].classList.toggle('bg-brass', selected);
@@ -79,10 +79,10 @@ function initDepth({ listen, scrollTo, reduced, signal }) {
     else if (right > track.scrollLeft + track.clientWidth) track.scrollLeft = right - track.clientWidth;
   }
 
-  slides.forEach((slide, index) => {
-    gsap.set(slide, index === 0
-      ? { opacity: 1, scale: 1, y: 0, zIndex: 10 }
-      : { opacity: 0, scale: 1.12, y: 55, zIndex: 10 + index });
+  frames.forEach((frame, index) => {
+    gsap.set(frame, index === 0
+      ? { opacity: 1, scale: 1, y: 0 }
+      : { opacity: 0, scale: 1.12, y: 55 });
   });
   select(0);
   if (slides.length > 1) {
@@ -97,6 +97,11 @@ function initDepth({ listen, scrollTo, reduced, signal }) {
   }
   let trigger;
   if (slides.length > 1 && !reduced) {
+    const transitionStart = 0.25;
+    const slideInterval = 1.4;
+    const fadeDuration = 1;
+    const enterDelay = 0.14;
+    const firstHandoff = transitionStart + (fadeDuration + enterDelay) / 2;
     const timeline = gsap.timeline({
       scrollTrigger: {
         trigger: '#annual-2026',
@@ -106,24 +111,29 @@ function initDepth({ listen, scrollTo, reduced, signal }) {
         scrub: 0.8,
         anticipatePin: 1,
         invalidateOnRefresh: true,
-        onUpdate: ({ progress }) => select(Math.round(progress * (slides.length - 1))),
       },
     });
     trigger = timeline.scrollTrigger;
-    slides.slice(0, -1).forEach((slide, index) => {
-      const start = index * 1.4 + 0.25;
-      timeline.to(slide, { scale: 0.82, y: -38, opacity: 0, duration: 1, ease: 'power2.inOut', force3D: true }, start);
-      timeline.to(slides[index + 1], { scale: 1, y: 0, opacity: 1, duration: 1, ease: 'power2.inOut', force3D: true }, start + 0.14);
+    timeline.addLabel('photo-0', 0);
+    frames.slice(0, -1).forEach((frame, index) => {
+      const start = index * slideInterval + transitionStart;
+      timeline.to(frame, { scale: 0.82, y: -38, opacity: 0, duration: fadeDuration, ease: 'power2.inOut', force3D: true }, start);
+      timeline.to(frames[index + 1], { scale: 1, y: 0, opacity: 1, duration: fadeDuration, ease: 'power2.inOut', force3D: true }, start + enterDelay);
+      timeline.addLabel(`photo-${index + 1}`, start + enterDelay + fadeDuration);
+    });
+    timeline.eventCallback('onUpdate', () => {
+      const index = Math.floor((timeline.time() - firstHandoff) / slideInterval) + 1;
+      select(Math.max(0, index));
     });
   }
 
   ruler.forEach((button, index) => {
     listen(button, 'click', () => {
       if (trigger) {
-        scrollTo(trigger.start + index / (slides.length - 1) * (trigger.end - trigger.start));
+        scrollTo(trigger.labelToScroll(`photo-${index}`));
       } else {
         select(index);
-        slides.forEach((slide, i) => gsap.set(slide, { opacity: Number(i === index), scale: 1, y: 0 }));
+        frames.forEach((frame, i) => gsap.set(frame, { opacity: Number(i === index), scale: 1, y: 0 }));
       }
     });
   });
@@ -469,18 +479,43 @@ export function GalleryMotion({ details, analyticsEnabled }) {
       const saveData = navigator.connection?.saveData;
 
       let lensRequested = false;
-      function loadLens() {
-        if (lensRequested || !desktop.matches || saveData || !stage.isVisible || (firstPhoto && !firstPhoto.complete)) return;
+      function lensUnavailable() {
+        if (signal.aborted) return;
+        canvas.hidden = true;
+        document.dispatchEvent(new Event('lleo:lens-unavailable'));
+      }
+      async function loadLens() {
+        if (lensRequested || !stage.isVisible) return;
         lensRequested = true;
-        import('./lens').then(async ({ initLens }) => {
-          const fonts = ['400 22px "Space Mono"', '700 24px "Space Mono"'];
-          await Promise.allSettled(fonts.map((font) => document.fonts.load(font)));
-          if (!signal.aborted) initLens(canvas, stage, signal, reduced);
-        }).catch(() => { canvas.hidden = true; });
+        if (saveData) {
+          lensUnavailable();
+          return;
+        }
+        try {
+          const { initLens } = await import('./lens');
+          const labelFont = desktop.matches ? '"Space Mono", monospace' : 'ui-monospace, monospace';
+          if (desktop.matches) {
+            const fonts = ['400 22px "Space Mono"', '700 24px "Space Mono"'];
+            await Promise.allSettled(fonts.map((font) => document.fonts.load(font)));
+          }
+          if (signal.aborted) return;
+          const started = initLens(canvas, stage, {
+            signal,
+            reducedMotion: reduced,
+            labelFont,
+            onFirstFrame() {
+              canvas.dataset.ready = '';
+              document.dispatchEvent(new Event('lleo:lens-ready'));
+            },
+          });
+          if (!started) lensUnavailable();
+        } catch {
+          lensUnavailable();
+        }
       }
       function updateLens(progress) {
         stage.scrollProgress = reduced ? 0 : progress;
-        stage.isVisible = desktop.matches && progress < 0.99;
+        stage.isVisible = progress < 0.99;
         canvas.style.visibility = stage.isVisible ? 'visible' : 'hidden';
         if (!stage.isVisible) return;
         stage.wake?.();
@@ -491,19 +526,16 @@ export function GalleryMotion({ details, analyticsEnabled }) {
         onUpdate: ({ progress }) => updateLens(progress),
       });
       updateLens(heroTrigger.progress);
-      function loadPhotoEnhancements() {
-        if (!desktop.matches) return;
-        import('./chinese-fonts').catch(() => {});
-        loadLens();
+      function loadChineseFonts() {
+        if (desktop.matches && (!firstPhoto || firstPhoto.complete)) {
+          import('./chinese-fonts').catch(() => {});
+        }
       }
-      listen(desktop, 'change', () => {
-        updateLens(heroTrigger.progress);
-        loadPhotoEnhancements();
-      });
+      listen(desktop, 'change', loadChineseFonts);
       if (firstPhoto && !firstPhoto.complete) {
-        listen(firstPhoto, 'load', loadPhotoEnhancements);
-        listen(firstPhoto, 'error', loadPhotoEnhancements);
-      } else loadPhotoEnhancements();
+        listen(firstPhoto, 'load', loadChineseFonts);
+        listen(firstPhoto, 'error', loadChineseFonts);
+      } else loadChineseFonts();
       initDepth({ listen, scrollTo, reduced, signal });
       const annual = get('annual-2026');
       const annualRange = annual.parentElement.classList.contains('pin-spacer') ? annual.parentElement : annual;
@@ -577,6 +609,8 @@ export function GalleryMotion({ details, analyticsEnabled }) {
 
     return () => {
       controller.abort();
+      delete canvas.dataset.ready;
+      canvas.hidden = false;
       clearTimeout(resizeTimer);
       cleanDialogs?.();
       cleanFilters?.();

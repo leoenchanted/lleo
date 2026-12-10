@@ -59,10 +59,10 @@ function GalleryImage({ image, alt, sizes, className, eager = false, depth = fal
 
 export function AnnualSlide({ photo, index }) {
   return (
-    <div className="depth-slide px-5 sm:px-10 lg:px-16 xl:px-24 pt-[88px] pb-[68px] md:pt-24 md:pb-[76px]"
+    <div inert={index > 0} className="depth-slide px-5 sm:px-10 lg:px-16 xl:px-24 pt-[88px] pb-[68px] md:pt-24 md:pb-[76px]"
       data-index={index} data-date={photo.date} data-aura={photo.aura || 'radial-gradient(circle at 65% 45%, rgba(204, 169, 114, 0.16), transparent 65%)'}>
       <div className="w-full max-w-[1260px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6 lg:gap-10 items-center">
-        <div className="lg:col-span-8 lg:order-2 flex justify-center lg:justify-end">
+        <div className="depth-visual lg:col-span-8 lg:order-2 flex justify-center lg:justify-end">
           <a href={photo.image.url} className="tilt-card frame-bezel depth-frame-size rounded-lg interactive group"
             data-cursor="view" data-cursor-text="EXIF" data-photo-id={photo.id} aria-label={photo.title} tabIndex={index ? -1 : 0}>
             <div className="relative w-full h-full overflow-hidden rounded-[4px] bg-panel">
@@ -76,7 +76,7 @@ export function AnnualSlide({ photo, index }) {
         <div className="depth-meta w-full mx-auto lg:col-span-4 lg:order-1">
           <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] lg:grid-cols-[auto_1fr] items-baseline gap-x-2.5 lg:gap-x-3.5 lg:gap-y-2">
             <span className="font-display italic text-3xl sm:text-4xl xl:text-5xl font-light leading-none text-brass">{count(index + 1)}</span>
-            <h3 className="min-w-0 break-words line-clamp-2 lg:line-clamp-3 lg:row-start-2 lg:col-span-2 font-display text-xl sm:text-3xl xl:text-[2.6rem] leading-tight font-light tracking-wider text-ink">{photo.title}</h3>
+            <h3 className="min-w-0 break-words line-clamp-2 lg:line-clamp-none lg:row-start-2 lg:col-span-2 font-display text-xl sm:text-3xl xl:text-[2.6rem] leading-tight lg:leading-[1.35] font-light tracking-wider text-ink">{photo.title}</h3>
             <span className="max-w-[22vw] truncate font-mono text-[10px] md:text-[11px] tracking-[0.16em] text-dim">{photo.date}</span>
           </div>
           <div className="lg:hidden mt-2 pt-2 border-t border-white/10 flex items-baseline justify-between gap-2 font-mono text-[clamp(8px,2.5vw,10px)] tracking-[0.08em]">

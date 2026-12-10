@@ -18,7 +18,7 @@ function createAnodizedBumpMap() {
   return tex;
 }
 
-function createFrontNameplateTexture(maxAniso) {
+function createFrontNameplateTexture(maxAniso, labelFont) {
   const s = 1024;
   const c = document.createElement('canvas');
   c.width = s;
@@ -48,7 +48,7 @@ function createFrontNameplateTexture(maxAniso) {
 
   function drawArcText(text, radius, startAngle, stepAngle, color, fontSize) {
     ctx.save();
-    ctx.font = `500 ${fontSize}px "Space Mono", monospace`;
+    ctx.font = `500 ${fontSize}px ${labelFont}`;
     ctx.fillStyle = color;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
@@ -71,7 +71,7 @@ function createFrontNameplateTexture(maxAniso) {
   return tex;
 }
 
-function createBarrelScaleTexture(maxAniso) {
+function createBarrelScaleTexture(maxAniso, labelFont) {
   const c = document.createElement('canvas');
   c.width = 1024;
   c.height = 160;
@@ -89,10 +89,10 @@ function createBarrelScaleTexture(maxAniso) {
   marks.forEach((m, i) => {
     const x = 70 + i * 96;
     ctx.fillStyle = '#CCA972';
-    ctx.font = '700 20px "Space Mono", monospace';
+    ctx.font = `700 20px ${labelFont}`;
     ctx.fillText(feet[i], x, 46);
     ctx.fillStyle = '#F2EFE9';
-    ctx.font = '700 24px "Space Mono", monospace';
+    ctx.font = `700 24px ${labelFont}`;
     ctx.fillText(m, x, 92);
     ctx.fillStyle = 'rgba(242,239,233,0.75)';
     ctx.fillRect(x - 1, 114, 2, 24);
@@ -193,7 +193,7 @@ function computeLensLayout(width, height, camera) {
   };
 }
 
-export function initLens(canvas, stageCtrl, signal, reducedMotion) {
+export function initLens(canvas, stageCtrl, { signal, reducedMotion, labelFont, onFirstFrame }) {
   try {
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -289,7 +289,7 @@ export function initLens(canvas, stageCtrl, signal, reducedMotion) {
 
     const faceplate = new THREE.Mesh(
       new THREE.RingGeometry(1.50, 1.91, 80),
-      new THREE.MeshStandardMaterial({ map: createFrontNameplateTexture(maxAniso), metalness: 0.45, roughness: 0.42 })
+      new THREE.MeshStandardMaterial({ map: createFrontNameplateTexture(maxAniso, labelFont), metalness: 0.45, roughness: 0.42 })
     );
     faceplate.position.z = 0.405;
     lensRoot.add(faceplate);
@@ -298,7 +298,7 @@ export function initLens(canvas, stageCtrl, signal, reducedMotion) {
     scaleBandGeo.rotateX(Math.PI / 2);
     const scaleBand = new THREE.Mesh(
       scaleBandGeo,
-      new THREE.MeshStandardMaterial({ map: createBarrelScaleTexture(maxAniso), metalness: 0.55, roughness: 0.36 })
+      new THREE.MeshStandardMaterial({ map: createBarrelScaleTexture(maxAniso, labelFont), metalness: 0.55, roughness: 0.36 })
     );
     scaleBand.position.z = 0.32;
     lensRoot.add(scaleBand);
@@ -377,6 +377,7 @@ export function initLens(canvas, stageCtrl, signal, reducedMotion) {
 
     const clock = new THREE.Clock();
     let frame = 0;
+    let rendered = false;
     function tick() {
       frame = 0;
       if (!layout || !stageCtrl.isVisible || document.hidden || signal.aborted) return;
@@ -427,6 +428,10 @@ export function initLens(canvas, stageCtrl, signal, reducedMotion) {
 
       canvas.style.opacity = String(THREE.MathUtils.clamp(1 - (p - 0.6) * 2.5, 0, 1));
       renderer.render(scene, camera);
+      if (!rendered) {
+        rendered = true;
+        onFirstFrame();
+      }
     }
     stageCtrl.wake = () => {
       if (!frame && stageCtrl.isVisible && !document.hidden) frame = requestAnimationFrame(tick);
@@ -455,7 +460,8 @@ export function initLens(canvas, stageCtrl, signal, reducedMotion) {
       renderer.dispose();
     }, { once: true });
     stageCtrl.wake();
+    return true;
   } catch {
-    canvas.hidden = true;
+    return false;
   }
 }
