@@ -6,8 +6,6 @@ import '@fontsource/inter/latin-400.css';
 import '@fontsource/inter/latin-500.css';
 import '@fontsource/space-mono/latin-400.css';
 import '@fontsource/space-mono/latin-700.css';
-import '@fontsource-variable/noto-serif-sc';
-import '@fontsource-variable/noto-sans-sc';
 import './gallery.css';
 
 export const metadata = {

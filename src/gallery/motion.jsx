@@ -484,15 +484,19 @@ export function GalleryMotion({ details, analyticsEnabled }) {
         stage.wake?.();
         loadLens();
       }
-      if (firstPhoto && !firstPhoto.complete) {
-        listen(firstPhoto, 'load', loadLens);
-        listen(firstPhoto, 'error', loadLens);
-      }
       const heroTrigger = ScrollTrigger.create({
         trigger: '#hero', start: 'top top', end: 'bottom top',
         onUpdate: ({ progress }) => updateLens(progress),
       });
       updateLens(heroTrigger.progress);
+      function loadPhotoEnhancements() {
+        import('./chinese-fonts').catch(() => {});
+        loadLens();
+      }
+      if (firstPhoto && !firstPhoto.complete) {
+        listen(firstPhoto, 'load', loadPhotoEnhancements);
+        listen(firstPhoto, 'error', loadPhotoEnhancements);
+      } else loadPhotoEnhancements();
       initDepth({ listen, scrollTo, reduced, signal });
       const annual = get('annual-2026');
       const annualRange = annual.parentElement.classList.contains('pin-spacer') ? annual.parentElement : annual;
