@@ -3,18 +3,38 @@ export const photoBatchSize = 12;
 export const count = (number) => String(number).padStart(2, '0');
 
 export function responsiveSources(image) {
-  return (image.sources || []).map(({ url, width }) => `${url} ${width}w`).join(', ');
+  return sourceSet(image.sources || []);
+}
+
+function sourceSet(sources) {
+  return sources.map(({ url, width }) => `${url} ${width}w`).join(', ');
 }
 
 function GalleryImage({ image, alt, sizes, className, eager = false, depth = false, deferred = false }) {
   const needsSource = depth || deferred;
-  return (
-    <img src={needsSource ? undefined : image.url} data-src={needsSource ? image.url : undefined}
-      srcSet={needsSource ? undefined : responsiveSources(image) || undefined}
-      data-srcset={needsSource ? responsiveSources(image) : undefined}
+  const sources = image.sources || [];
+  const compact = image.previews?.length ? image.previews : sources.filter(({ width }) => width <= 960);
+  const previews = compact.length ? compact : sources.slice(0, 1);
+  const previewUrl = previews[0]?.url || image.url;
+  const previewSrcset = sourceSet(previews) || undefined;
+  const img = (
+    <img src={needsSource ? undefined : previewUrl} data-src={needsSource ? previewUrl : undefined}
+      srcSet={needsSource ? undefined : previewSrcset}
+      data-srcset={needsSource ? previewSrcset : undefined}
       width={image.width} height={image.height} sizes={sizes} alt={alt}
       loading={eager || depth ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined}
       decoding="async" className={className} />
+  );
+  const previewMax = Math.max(960, previews.at(-1)?.width ?? 0);
+  const larger = eager || depth ? sources.filter(({ width }) => width > previewMax && width <= 1600) : [];
+  if (!larger.length) return img;
+  const desktopSrcset = sourceSet([...previews, ...larger]);
+  return (
+    <picture className="block h-full w-full">
+      <source media="(min-width: 1024px)" sizes={sizes}
+        srcSet={needsSource ? undefined : desktopSrcset} data-srcset={needsSource ? desktopSrcset : undefined} />
+      {img}
+    </picture>
   );
 }
 

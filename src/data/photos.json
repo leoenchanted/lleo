@@ -76,7 +76,17 @@
           }
         ],
         "inputBytes": 2865172,
-        "outputBytes": 1370738
+        "outputBytes": 1370738,
+        "previews": [
+          {
+            "url": "/photos/2b96c89b-c0d7-4ecb-a653-016fdaa4c7e7-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/2b96c89b-c0d7-4ecb-a653-016fdaa4c7e7-preview-960.webp",
+            "width": 960
+          }
+        ]
       },
       "categoryId": "daily",
       "description": "傍晚来到城市一角进行拍照",
@@ -115,7 +125,17 @@
           }
         ],
         "inputBytes": 3647354,
-        "outputBytes": 514508
+        "outputBytes": 514508,
+        "previews": [
+          {
+            "url": "/photos/6bf4b1d2-fd2e-4275-9c2f-2bb66db74c4f-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/6bf4b1d2-fd2e-4275-9c2f-2bb66db74c4f-preview-960.webp",
+            "width": 960
+          }
+        ]
       },
       "categoryId": "motion",
       "description": "和朋友早起去大梅沙的早上，很美的景和日出和人",
@@ -151,6 +171,16 @@
           {
             "url": "/photos/demo-1506744038136-46273834b3fb-1800.webp",
             "width": 1800
+          }
+        ],
+        "previews": [
+          {
+            "url": "/photos/demo-1506744038136-46273834b3fb-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/demo-1506744038136-46273834b3fb-preview-960.webp",
+            "width": 960
           }
         ]
       }
@@ -190,7 +220,17 @@
           }
         ],
         "inputBytes": 3092520,
-        "outputBytes": 612814
+        "outputBytes": 612814,
+        "previews": [
+          {
+            "url": "/photos/c31b0270-cbd2-4d1b-95bc-b573c3c9ca4a-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/c31b0270-cbd2-4d1b-95bc-b573c3c9ca4a-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -228,7 +268,17 @@
           }
         ],
         "inputBytes": 7462096,
-        "outputBytes": 1501980
+        "outputBytes": 1501980,
+        "previews": [
+          {
+            "url": "/photos/75dfe369-bebb-452a-9739-5090a43e0dfc-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/75dfe369-bebb-452a-9739-5090a43e0dfc-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -266,7 +316,17 @@
           }
         ],
         "inputBytes": 1631249,
-        "outputBytes": 289538
+        "outputBytes": 289538,
+        "previews": [
+          {
+            "url": "/photos/7f65f121-9dfb-4255-89d1-3b9fa62dae1c-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/7f65f121-9dfb-4255-89d1-3b9fa62dae1c-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -304,7 +364,17 @@
           }
         ],
         "inputBytes": 1581753,
-        "outputBytes": 677652
+        "outputBytes": 677652,
+        "previews": [
+          {
+            "url": "/photos/0dddc5fb-5cde-4f71-be64-f4373fbcfa2d-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/0dddc5fb-5cde-4f71-be64-f4373fbcfa2d-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -342,7 +412,17 @@
           }
         ],
         "inputBytes": 9153660,
-        "outputBytes": 1835630
+        "outputBytes": 1835630,
+        "previews": [
+          {
+            "url": "/photos/a35b5ac0-c272-4d08-aafa-0d9d1ed60dc1-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/a35b5ac0-c272-4d08-aafa-0d9d1ed60dc1-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -380,7 +460,17 @@
           }
         ],
         "inputBytes": 5626849,
-        "outputBytes": 644354
+        "outputBytes": 644354,
+        "previews": [
+          {
+            "url": "/photos/bd7a9a8f-9f0c-4acc-9b48-085b5af74ca1-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/bd7a9a8f-9f0c-4acc-9b48-085b5af74ca1-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -418,7 +508,17 @@
           }
         ],
         "inputBytes": 6448822,
-        "outputBytes": 951736
+        "outputBytes": 951736,
+        "previews": [
+          {
+            "url": "/photos/767f302a-05f4-436d-8df4-601f4f6463fc-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/767f302a-05f4-436d-8df4-601f4f6463fc-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -452,7 +552,17 @@
           }
         ],
         "inputBytes": 924163,
-        "outputBytes": 367398
+        "outputBytes": 367398,
+        "previews": [
+          {
+            "url": "/photos/1c60ed2f-05ce-40f8-9908-6da8dd88fa1c-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/1c60ed2f-05ce-40f8-9908-6da8dd88fa1c-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -486,7 +596,17 @@
           }
         ],
         "inputBytes": 1650811,
-        "outputBytes": 268610
+        "outputBytes": 268610,
+        "previews": [
+          {
+            "url": "/photos/a1d4f6c0-bcdb-4fd5-ae5b-f1379bb1c07d-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/a1d4f6c0-bcdb-4fd5-ae5b-f1379bb1c07d-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -524,7 +644,17 @@
           }
         ],
         "inputBytes": 1774649,
-        "outputBytes": 339718
+        "outputBytes": 339718,
+        "previews": [
+          {
+            "url": "/photos/802d7c2b-9132-4de8-807a-841f63ba4b2d-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/802d7c2b-9132-4de8-807a-841f63ba4b2d-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -562,7 +692,17 @@
           }
         ],
         "inputBytes": 2033319,
-        "outputBytes": 467474
+        "outputBytes": 467474,
+        "previews": [
+          {
+            "url": "/photos/d15eeec8-d42a-40bb-a86d-4be7fb20dc59-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/d15eeec8-d42a-40bb-a86d-4be7fb20dc59-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -600,7 +740,17 @@
           }
         ],
         "inputBytes": 3242239,
-        "outputBytes": 1609794
+        "outputBytes": 1609794,
+        "previews": [
+          {
+            "url": "/photos/75e7ec99-1cb9-47f1-a16d-93ad4e520bac-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/75e7ec99-1cb9-47f1-a16d-93ad4e520bac-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -638,7 +788,17 @@
           }
         ],
         "inputBytes": 3102252,
-        "outputBytes": 662460
+        "outputBytes": 662460,
+        "previews": [
+          {
+            "url": "/photos/d2e8bfc6-cd6e-4e51-93ae-24e5e41ca146-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/d2e8bfc6-cd6e-4e51-93ae-24e5e41ca146-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -676,7 +836,17 @@
           }
         ],
         "inputBytes": 2572367,
-        "outputBytes": 1170814
+        "outputBytes": 1170814,
+        "previews": [
+          {
+            "url": "/photos/d3ca25e5-21c3-4604-8cec-da849b6e9194-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/d3ca25e5-21c3-4604-8cec-da849b6e9194-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -710,7 +880,17 @@
           }
         ],
         "inputBytes": 3246530,
-        "outputBytes": 1043842
+        "outputBytes": 1043842,
+        "previews": [
+          {
+            "url": "/photos/52cd00cd-249e-4ade-9450-cbe4e71237fd-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/52cd00cd-249e-4ade-9450-cbe4e71237fd-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -748,7 +928,17 @@
           }
         ],
         "inputBytes": 3381943,
-        "outputBytes": 1058542
+        "outputBytes": 1058542,
+        "previews": [
+          {
+            "url": "/photos/6f9f162f-c0eb-49d3-bd8d-e8b43b72ddc7-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/6f9f162f-c0eb-49d3-bd8d-e8b43b72ddc7-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -786,7 +976,17 @@
           }
         ],
         "inputBytes": 4506824,
-        "outputBytes": 650700
+        "outputBytes": 650700,
+        "previews": [
+          {
+            "url": "/photos/9774a6d6-a285-4b28-aaa5-74d2b93e6e27-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/9774a6d6-a285-4b28-aaa5-74d2b93e6e27-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -824,7 +1024,17 @@
           }
         ],
         "inputBytes": 4217275,
-        "outputBytes": 1123592
+        "outputBytes": 1123592,
+        "previews": [
+          {
+            "url": "/photos/e7a11b00-c832-4f9f-a3d9-3ccad0625045-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/e7a11b00-c832-4f9f-a3d9-3ccad0625045-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -862,7 +1072,17 @@
           }
         ],
         "inputBytes": 4623392,
-        "outputBytes": 574668
+        "outputBytes": 574668,
+        "previews": [
+          {
+            "url": "/photos/42888f8d-3953-4b97-b86c-e2af6b75eff4-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/42888f8d-3953-4b97-b86c-e2af6b75eff4-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -900,7 +1120,17 @@
           }
         ],
         "inputBytes": 5000069,
-        "outputBytes": 841940
+        "outputBytes": 841940,
+        "previews": [
+          {
+            "url": "/photos/11c0e99b-20e6-4bed-bf07-157aa347f7b6-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/11c0e99b-20e6-4bed-bf07-157aa347f7b6-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -938,7 +1168,17 @@
           }
         ],
         "inputBytes": 4207827,
-        "outputBytes": 477396
+        "outputBytes": 477396,
+        "previews": [
+          {
+            "url": "/photos/e3611607-28cd-4f2d-b6cd-8207814d1aef-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/e3611607-28cd-4f2d-b6cd-8207814d1aef-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -976,7 +1216,17 @@
           }
         ],
         "inputBytes": 4224709,
-        "outputBytes": 1513566
+        "outputBytes": 1513566,
+        "previews": [
+          {
+            "url": "/photos/c14c9918-9669-455f-a9b1-2adb9f6af5c7-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/c14c9918-9669-455f-a9b1-2adb9f6af5c7-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -1014,7 +1264,17 @@
           }
         ],
         "inputBytes": 7098496,
-        "outputBytes": 950820
+        "outputBytes": 950820,
+        "previews": [
+          {
+            "url": "/photos/0151819b-dbd2-4745-b3f4-91c149a96805-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/0151819b-dbd2-4745-b3f4-91c149a96805-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -1052,7 +1312,17 @@
           }
         ],
         "inputBytes": 8360754,
-        "outputBytes": 1205838
+        "outputBytes": 1205838,
+        "previews": [
+          {
+            "url": "/photos/bb642beb-ae3e-4cd0-b65c-7a7eeff7a75d-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/bb642beb-ae3e-4cd0-b65c-7a7eeff7a75d-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     },
     {
@@ -1090,7 +1360,17 @@
           }
         ],
         "inputBytes": 8518724,
-        "outputBytes": 1621594
+        "outputBytes": 1621594,
+        "previews": [
+          {
+            "url": "/photos/854857ef-f7bb-4887-89af-481de6c5a21c-preview-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/854857ef-f7bb-4887-89af-481de6c5a21c-preview-960.webp",
+            "width": 960
+          }
+        ]
       }
     }
   ],

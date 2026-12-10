@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { Flip } from 'gsap/dist/Flip';
 import Lenis from 'lenis';
 import { trackPhotoOpen } from '@/analytics/browser';
-import { photoBatchSize } from './cards';
+import { photoBatchSize, responsiveSources } from './cards';
 
 const get = (id) => document.getElementById(id);
 const all = (selector) => [...document.querySelectorAll(selector)];
@@ -16,6 +16,8 @@ const desktopPointer = '(min-width: 1024px) and (pointer: fine)';
 function activateImage(container) {
   const image = container.querySelector('img[data-src]');
   if (!image) return;
+  const desktop = container.querySelector('source[data-srcset]');
+  if (desktop) desktop.srcset = desktop.dataset.srcset;
   if (image.dataset.srcset) image.srcset = image.dataset.srcset;
   image.src = image.dataset.src;
   delete image.dataset.src;
@@ -35,13 +37,20 @@ function textureGrain() {
   get('grain-layer').style.backgroundImage = `url(${canvas.toDataURL()})`;
 }
 
-function initDepth({ listen, scrollTo, reduced }) {
+function initDepth({ listen, scrollTo, reduced, signal }) {
   const slides = all('.depth-slide');
   if (!slides.length) return;
   const ruler = all('.ruler-btn');
   const track = get('depth-ruler');
   const aura = get('ambient-aura');
   let active = -1;
+  let nearGallery = false;
+
+  function preloadNeighbors() {
+    for (const index of [active - 1, active + 1]) {
+      if (slides[index]) activateImage(slides[index]);
+    }
+  }
 
   function select(index) {
     if (active === index) return;
@@ -60,8 +69,9 @@ function initDepth({ listen, scrollTo, reduced }) {
       ruler[i].classList.toggle('text-base', selected);
       ruler[i].classList.toggle('text-dim', !selected);
       ruler[i].setAttribute('aria-pressed', String(selected));
-      if (Math.abs(i - index) <= 1) activateImage(item);
+      if (selected) activateImage(item);
     });
+    if (nearGallery) preloadNeighbors();
     const left = ruler[index].offsetLeft - ruler[0].offsetLeft;
     const right = left + ruler[index].offsetWidth;
     if (left < track.scrollLeft) track.scrollLeft = left;
@@ -74,6 +84,16 @@ function initDepth({ listen, scrollTo, reduced }) {
       : { opacity: 0, scale: 1.12, y: 55, zIndex: 10 + index });
   });
   select(0);
+  if (slides.length > 1) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.intersectionRatio < 0.12) return;
+      nearGallery = true;
+      preloadNeighbors();
+      observer.disconnect();
+    }, { threshold: 0.12 });
+    observer.observe(get('annual-2026'));
+    signal.addEventListener('abort', () => observer.disconnect(), { once: true });
+  }
   let trigger;
   if (slides.length > 1 && !reduced) {
     const timeline = gsap.timeline({
@@ -226,6 +246,37 @@ function initFilters({ listen, reduced }) {
   };
 }
 
+function showPhotoImage(img, { image, title }, opener, isCurrent) {
+  const aspectRatio = image.width / image.height;
+  const sizes = `(min-width: 768px) min(calc(100vw - 64px), ${Math.round(aspectRatio * 66)}svh, 1152px), min(calc(100vw - 32px), ${Math.round(aspectRatio * 58)}svh)`;
+  const sources = responsiveSources(image);
+  const thumbnail = opener.querySelector('img');
+  const preview = thumbnail?.currentSrc || thumbnail?.src;
+  img.alt = title;
+  img.sizes = sizes;
+  if (!preview) {
+    img.srcset = sources;
+    img.src = image.url;
+    return;
+  }
+
+  img.removeAttribute('srcset');
+  img.src = preview;
+  function loadFullSize() {
+    if (!isCurrent()) return;
+    const full = new Image();
+    full.sizes = sizes;
+    full.fetchPriority = 'high';
+    full.srcset = sources;
+    full.src = image.url;
+    full.decode().then(() => {
+      if (isCurrent()) img.src = full.currentSrc;
+    }).catch(() => {});
+  }
+  if (thumbnail.complete && thumbnail.naturalWidth) loadFullSize();
+  else img.decode().then(loadFullSize, loadFullSize);
+}
+
 function initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabled }) {
   const photographs = new Map(details.map((photo) => [photo.id, photo]));
   const menu = get('mobile-menu');
@@ -244,7 +295,8 @@ function initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabl
   const originalOverflow = document.body.style.overflow;
 
   function show(dialog, opener, button, duration) {
-    stack.push({ dialog, opener });
+    const entry = { dialog, opener };
+    stack.push(entry);
     lenis?.stop();
     document.body.style.overflow = 'hidden';
     dialog.classList.remove('hidden');
@@ -252,6 +304,7 @@ function initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabl
     if (dialog === menu) menuToggle.setAttribute('aria-expanded', 'true');
     gsap.fromTo(dialog, { opacity: 0 }, { opacity: 1, duration: reduced ? 0 : duration, overwrite: true });
     button.focus({ preventScroll: true });
+    return entry;
   }
 
   function close(duration, afterClose) {
@@ -308,20 +361,15 @@ function initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabl
     if (!photo || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (stack.at(-1)?.dialog === lightbox) return;
-    const { image } = photo;
-    img.alt = photo.title;
-    const aspectRatio = image.width / image.height;
-    img.sizes = `(min-width: 768px) min(calc(100vw - 64px), ${Math.round(aspectRatio * 66)}svh, 1152px), min(calc(100vw - 32px), ${Math.round(aspectRatio * 58)}svh)`;
-    img.srcset = (image.sources || []).map(({ url, width }) => `${url} ${width}w`).join(', ');
-    img.src = image.url;
     for (const field of ['tag', 'date', 'title', 'location', 'camera', 'lens', 'settings']) {
       get(`lb-${field}`).textContent = photo[field] || '';
     }
     description.textContent = photo.description || '';
     description.hidden = !photo.description;
-    show(lightbox, opener, get('lb-close'), 0.25);
+    const entry = show(lightbox, opener, get('lb-close'), 0.25);
+    showPhotoImage(img, photo, opener, () => stack.at(-1) === entry && !entry.closing);
     if (analyticsEnabled) trackPhotoOpen(photo.id);
-    if (!reduced) gsap.fromTo(img, { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'power3.out', overwrite: true });
+    if (!reduced && desktopNavigation.matches) gsap.fromTo(img, { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'power3.out', overwrite: true });
   });
 
   listen(get('ym-close'), 'click', () => close(0.22));
@@ -353,6 +401,7 @@ function initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabl
     }
   });
   return () => {
+    stack.length = 0;
     gsap.killTweensOf([menu, year, lightbox, img]);
     menuToggle.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = originalOverflow;
@@ -414,15 +463,12 @@ export function GalleryMotion({ details, analyticsEnabled }) {
     const context = gsap.context(() => {
       const nav = get('navbar');
       const rail = get('main-rail');
+      const firstPhoto = document.querySelector('.depth-slide img');
+      const saveData = navigator.connection?.saveData;
 
       let lensRequested = false;
-      function updateLens(progress) {
-        stage.scrollProgress = reduced ? 0 : progress;
-        stage.isVisible = progress < 0.99;
-        canvas.style.visibility = stage.isVisible ? 'visible' : 'hidden';
-        if (!stage.isVisible) return;
-        stage.wake?.();
-        if (lensRequested) return;
+      function loadLens() {
+        if (lensRequested || saveData || !stage.isVisible || (firstPhoto && !firstPhoto.complete)) return;
         lensRequested = true;
         import('./lens').then(async ({ initLens }) => {
           const fonts = ['400 22px "Space Mono"', '700 24px "Space Mono"'];
@@ -430,12 +476,24 @@ export function GalleryMotion({ details, analyticsEnabled }) {
           if (!signal.aborted) initLens(canvas, stage, signal, reduced);
         }).catch(() => { canvas.hidden = true; });
       }
+      function updateLens(progress) {
+        stage.scrollProgress = reduced ? 0 : progress;
+        stage.isVisible = progress < 0.99;
+        canvas.style.visibility = stage.isVisible ? 'visible' : 'hidden';
+        if (!stage.isVisible) return;
+        stage.wake?.();
+        loadLens();
+      }
+      if (firstPhoto && !firstPhoto.complete) {
+        listen(firstPhoto, 'load', loadLens);
+        listen(firstPhoto, 'error', loadLens);
+      }
       const heroTrigger = ScrollTrigger.create({
         trigger: '#hero', start: 'top top', end: 'bottom top',
         onUpdate: ({ progress }) => updateLens(progress),
       });
       updateLens(heroTrigger.progress);
-      initDepth({ listen, scrollTo, reduced });
+      initDepth({ listen, scrollTo, reduced, signal });
       const annual = get('annual-2026');
       const annualRange = annual.parentElement.classList.contains('pin-spacer') ? annual.parentElement : annual;
       function revealNavigation(visible) {
@@ -474,7 +532,7 @@ export function GalleryMotion({ details, analyticsEnabled }) {
         });
       });
 
-      if (!reduced) {
+      if (!reduced && matchMedia(wideNavigation).matches) {
         for (const [selector, grid, y, duration, stagger, start] of [
           ['.past-year-card', '#past-years-grid', 40, 0.8, 0.14, 'top 84%'],
           ['#archive-grid .archive-card', '#archive-grid', 36, 0.7, 0.07, 'top 85%'],
