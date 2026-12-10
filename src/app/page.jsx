@@ -3,15 +3,17 @@ import { join } from 'node:path';
 import { AnnualSlide, CollectionCard, PhotoCard, FEATURED_YEAR, count } from '@/gallery/cards';
 import { GalleryMotion } from '@/gallery/motion';
 import { contactFields, getContacts } from '@/data/contacts';
+import { getEquipment } from '@/data/equipment';
 
 export default async function GalleryPage() {
-  const { photos, categories, collections, contacts } = JSON.parse(
+  const { photos, categories, collections, contacts, equipment } = JSON.parse(
     await readFile(join(process.cwd(), 'src/data/photos.json'), 'utf8')
   );
   const byGroup = Object.groupBy(photos, (photo) => photo.group);
   const featured = byGroup[FEATURED_YEAR] || [];
   const categoryById = new Map(categories.map((category) => [category.id, category]));
   const archive = photos.filter(({ group, categoryId }) => group === 'archive' || categoryById.has(categoryId));
+  const equipmentItems = getEquipment(equipment);
   const contactValues = getContacts(contacts);
   const contactLinks = contactFields.filter(({ key }) => contactValues[key]);
   const years = collections.map(({ year }) => year);
@@ -245,14 +247,20 @@ export default async function GalleryPage() {
                 <p className="mt-4 font-mono text-xs tracking-[0.18em] text-dim">PHOTOGRAPHY · 35MM FILM · MOTION</p>
               </div>
 
-              <div className="md:col-span-4">
-                <p className="font-mono text-[10px] tracking-[0.25em] text-dim uppercase mb-5">Equipment</p>
-                <ul className="space-y-3 font-mono text-xs tracking-wider text-ink/85">
-                  <li className="flex justify-between border-b border-white/10 pb-2"><span>SONY A7M4</span><span className="text-dim">DIGITAL</span></li>
-                  <li className="flex justify-between border-b border-white/10 pb-2"><span>FE 35mm f/1.4 GM</span><span className="text-dim">LENS</span></li>
-                  <li className="flex justify-between border-b border-white/10 pb-2"><span>CONTAX G2</span><span className="text-dim">35MM FILM</span></li>
-                  <li className="flex justify-between border-b border-white/10 pb-2"><span>RICOH GR IIIx</span><span className="text-dim">DAILY</span></li>
-                </ul>
+              <div className={`md:col-span-4 ${equipmentItems.length ? '' : 'hidden md:block'}`}>
+                {equipmentItems.length > 0 && (
+                  <>
+                    <p className="font-mono text-[10px] tracking-[0.25em] text-dim uppercase mb-5">Equipment</p>
+                    <ul className="space-y-3 font-mono text-xs tracking-wider text-ink/85" aria-label="设备">
+                      {equipmentItems.map(({ name, label }, index) => (
+                        <li key={`${index}-${name}`} className="flex justify-between gap-3 border-b border-white/10 pb-2">
+                          <span className="min-w-0 break-words">{name}</span>
+                          {label && <span className="max-w-[45%] shrink-0 break-words text-right text-dim">{label}</span>}
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
 
               <div className="md:col-span-3 flex flex-col justify-between">
