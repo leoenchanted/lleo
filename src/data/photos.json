@@ -11,6 +11,22 @@
     {
       "id": "motion",
       "label": "影像"
+    },
+    {
+      "id": "a46e105a-0340-418c-aae5-b24d28646fc6",
+      "label": "海岸"
+    },
+    {
+      "id": "c289120a-d634-451b-83a1-170e64eae360",
+      "label": "水边生灵"
+    },
+    {
+      "id": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "label": "城市漫游"
+    },
+    {
+      "id": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "label": "园林与树影"
     }
   ],
   "collections": [
@@ -23,8 +39,7 @@
     {
       "year": "2024",
       "title": "2024 年度合集",
-      "meta": "TOKYO · XINJIANG · CHENGDU",
-      "coverId": "y24-01"
+      "meta": "TOKYO · XINJIANG · CHENGDU"
     }
   ],
   "photos": [
@@ -141,409 +156,941 @@
       }
     },
     {
-      "id": "y25-02",
-      "tag": "2025 ANNUAL",
-      "date": "2025.05",
-      "title": "京都夜雨",
-      "location": "KYOTO",
-      "camera": "CONTAX G2",
-      "lens": "45mm f/2 · Portra 800",
-      "settings": "f/2.0 · 1/60s · ISO 800",
+      "id": "893623f8-5460-4c6c-afcf-d754ff1da058",
+      "group": "2026",
+      "categoryId": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "title": "向光的台阶",
+      "description": "日光落在浅色台阶上，玻璃扶手和头顶的木格栅在中庭划出几道斜线。",
+      "date": "2026.09.02",
+      "location": "",
+      "camera": "RICOH GR",
+      "lens": "18.3 mm f/2.8",
+      "settings": "f/7.1 · 1/500s · ISO 320",
+      "tag": "",
+      "image": {
+        "url": "/photos/c31b0270-cbd2-4d1b-95bc-b573c3c9ca4a-2560.webp",
+        "width": 2560,
+        "height": 1914,
+        "sources": [
+          {
+            "url": "/photos/c31b0270-cbd2-4d1b-95bc-b573c3c9ca4a-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/c31b0270-cbd2-4d1b-95bc-b573c3c9ca4a-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/c31b0270-cbd2-4d1b-95bc-b573c3c9ca4a-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/c31b0270-cbd2-4d1b-95bc-b573c3c9ca4a-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 3092520,
+        "outputBytes": 612814
+      }
+    },
+    {
+      "id": "e13ab0b3-dfbf-490e-bc42-ad1245661c97",
+      "group": "2026",
+      "categoryId": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "title": "树荫里的街口",
+      "description": "货车、电动车和撑伞的三轮车挤在街边，阳光越过树荫，照亮了后排的楼面。",
+      "date": "2026.09.05",
+      "location": "",
+      "camera": "RICOH GR",
+      "lens": "GR LENS",
+      "settings": "f/2.8 · 1/250s · ISO 125",
+      "tag": "",
+      "image": {
+        "url": "/photos/75dfe369-bebb-452a-9739-5090a43e0dfc-2560.webp",
+        "width": 2560,
+        "height": 1920,
+        "sources": [
+          {
+            "url": "/photos/75dfe369-bebb-452a-9739-5090a43e0dfc-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/75dfe369-bebb-452a-9739-5090a43e0dfc-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/75dfe369-bebb-452a-9739-5090a43e0dfc-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/75dfe369-bebb-452a-9739-5090a43e0dfc-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 7462096,
+        "outputBytes": 1501980
+      }
+    },
+    {
+      "id": "87f61727-b2b1-4bdb-9cc1-f54f38c3a71b",
+      "group": "archive",
+      "categoryId": "c289120a-d634-451b-83a1-170e64eae360",
+      "title": "从云影里游过",
+      "description": "俯看池水，绿头鸭游过一片白色倒影，细细的水纹在身后散开。",
+      "date": "2026.11.19",
+      "location": "",
+      "camera": "Apple iPhone Air",
+      "lens": "iPhone Air back camera 5.96mm f/1.6",
+      "settings": "f/1.6 · 1/1048s · ISO 50",
+      "tag": "",
+      "image": {
+        "url": "/photos/7f65f121-9dfb-4255-89d1-3b9fa62dae1c-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sources": [
+          {
+            "url": "/photos/7f65f121-9dfb-4255-89d1-3b9fa62dae1c-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/7f65f121-9dfb-4255-89d1-3b9fa62dae1c-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/7f65f121-9dfb-4255-89d1-3b9fa62dae1c-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/7f65f121-9dfb-4255-89d1-3b9fa62dae1c-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 1631249,
+        "outputBytes": 289538
+      }
+    },
+    {
+      "id": "9ec890d4-e171-4711-bc3f-3858cab38e5d",
+      "group": "2026",
+      "categoryId": "a46e105a-0340-418c-aae5-b24d28646fc6",
+      "title": "银色海滩",
+      "description": "远山在海湾尽头叠成深色轮廓，岸边的人散在一片银色反光里。",
+      "date": "2026.09.29",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": "",
+      "tag": "",
+      "image": {
+        "url": "/photos/0dddc5fb-5cde-4f71-be64-f4373fbcfa2d-1906.webp",
+        "width": 1906,
+        "height": 1271,
+        "sources": [
+          {
+            "url": "/photos/0dddc5fb-5cde-4f71-be64-f4373fbcfa2d-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/0dddc5fb-5cde-4f71-be64-f4373fbcfa2d-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/0dddc5fb-5cde-4f71-be64-f4373fbcfa2d-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/0dddc5fb-5cde-4f71-be64-f4373fbcfa2d-1906.webp",
+            "width": 1906
+          }
+        ],
+        "inputBytes": 1581753,
+        "outputBytes": 677652
+      }
+    },
+    {
+      "id": "9a4a2d63-2ec2-4ebb-81f7-af9ce44a2136",
+      "group": "2026",
+      "categoryId": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "title": "走进秋色",
+      "description": "红叶和黄叶在小径上方交叠，散步的人沿着弯道走向树下。",
+      "date": "2026.11.16",
+      "location": "",
+      "camera": "RICOH GR",
+      "lens": "18.3 mm f/2.8",
+      "settings": "f/4.5 · 1/160s · ISO 320",
+      "tag": "",
+      "image": {
+        "url": "/photos/a35b5ac0-c272-4d08-aafa-0d9d1ed60dc1-2560.webp",
+        "width": 2560,
+        "height": 1920,
+        "sources": [
+          {
+            "url": "/photos/a35b5ac0-c272-4d08-aafa-0d9d1ed60dc1-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/a35b5ac0-c272-4d08-aafa-0d9d1ed60dc1-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/a35b5ac0-c272-4d08-aafa-0d9d1ed60dc1-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/a35b5ac0-c272-4d08-aafa-0d9d1ed60dc1-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 9153660,
+        "outputBytes": 1835630
+      }
+    },
+    {
+      "id": "79817935-4e07-4117-8831-77e9b70f37a8",
+      "group": "2026",
+      "categoryId": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "title": "桥下过晚船",
+      "description": "桥塔和货船成了深色轮廓，水面还亮着一道晚霞的橙光。",
+      "date": "2026.10.25",
+      "location": "",
+      "camera": "Panasonic DMC-G8",
+      "lens": "LUMIX G VARIO 45-150/F4.0-5.6",
+      "settings": "f/8 · 1/640s · ISO 320",
+      "tag": "",
+      "image": {
+        "url": "/photos/bd7a9a8f-9f0c-4acc-9b48-085b5af74ca1-2560.webp",
+        "width": 2560,
+        "height": 1922,
+        "sources": [
+          {
+            "url": "/photos/bd7a9a8f-9f0c-4acc-9b48-085b5af74ca1-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/bd7a9a8f-9f0c-4acc-9b48-085b5af74ca1-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/bd7a9a8f-9f0c-4acc-9b48-085b5af74ca1-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/bd7a9a8f-9f0c-4acc-9b48-085b5af74ca1-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 5626849,
+        "outputBytes": 644354
+      }
+    },
+    {
+      "id": "14b685a7-56b7-4107-b16b-ddc4e5828d5c",
+      "group": "2026",
+      "categoryId": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "title": "夜里的金叶",
+      "description": "路灯把树冠照成一片金黄，栏杆下的红色灯带弯成一道波纹。",
+      "date": "2026.11.15",
+      "location": "",
+      "camera": "RICOH GR",
+      "lens": "18.3 mm f/2.8",
+      "settings": "f/2.8 · 1/25s · ISO 1600",
+      "tag": "",
+      "image": {
+        "url": "/photos/767f302a-05f4-436d-8df4-601f4f6463fc-2560.webp",
+        "width": 2560,
+        "height": 1920,
+        "sources": [
+          {
+            "url": "/photos/767f302a-05f4-436d-8df4-601f4f6463fc-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/767f302a-05f4-436d-8df4-601f4f6463fc-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/767f302a-05f4-436d-8df4-601f4f6463fc-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/767f302a-05f4-436d-8df4-601f4f6463fc-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 6448822,
+        "outputBytes": 951736
+      }
+    },
+    {
+      "id": "a1617d11-4b9b-4ec0-95d0-e9527bd8a25b",
+      "group": "archive",
+      "categoryId": "c289120a-d634-451b-83a1-170e64eae360",
+      "title": "石上的白鸥",
+      "description": "斜阳照亮岩石和鸥的白羽，身后的水纹还是冷蓝色。",
+      "date": "2026.09.24",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": "",
+      "tag": "",
+      "image": {
+        "url": "/photos/1c60ed2f-05ce-40f8-9908-6da8dd88fa1c-1198.webp",
+        "width": 1198,
+        "height": 1198,
+        "sources": [
+          {
+            "url": "/photos/1c60ed2f-05ce-40f8-9908-6da8dd88fa1c-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/1c60ed2f-05ce-40f8-9908-6da8dd88fa1c-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/1c60ed2f-05ce-40f8-9908-6da8dd88fa1c-1198.webp",
+            "width": 1198
+          }
+        ],
+        "inputBytes": 924163,
+        "outputBytes": 367398
+      }
+    },
+    {
+      "id": "8ab0852e-5d70-42bb-aad7-b64d2ea4f54e",
+      "group": "archive",
+      "categoryId": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "title": "檐角之外",
+      "description": "彩绘檐角斜伸进画面，白色瓦当沿着檐口排开，旁边是一大片蓝天。",
+      "date": "2026.11.18",
+      "location": "",
+      "camera": "Apple iPhone Air",
+      "lens": "iPhone Air back camera 5.96mm f/1.6",
+      "settings": "f/1.6 · 1/1848s · ISO 50",
+      "tag": "",
+      "image": {
+        "url": "/photos/a1d4f6c0-bcdb-4fd5-ae5b-f1379bb1c07d-1707.webp",
+        "width": 1707,
+        "height": 2560,
+        "sources": [
+          {
+            "url": "/photos/a1d4f6c0-bcdb-4fd5-ae5b-f1379bb1c07d-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/a1d4f6c0-bcdb-4fd5-ae5b-f1379bb1c07d-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/a1d4f6c0-bcdb-4fd5-ae5b-f1379bb1c07d-1707.webp",
+            "width": 1707
+          }
+        ],
+        "inputBytes": 1650811,
+        "outputBytes": 268610
+      }
+    },
+    {
+      "id": "de569585-7257-406f-9bc5-fc7429817a1a",
+      "group": "2026",
+      "categoryId": "c289120a-d634-451b-83a1-170e64eae360",
+      "title": "两只水鸟",
+      "description": "绿头鸭划向画面右侧，另一只深色水鸟已经游到画面边缘，几片落叶浮在浅绿的水上。",
+      "date": "2026.11.19",
+      "location": "",
+      "camera": "Apple iPhone Air",
+      "lens": "iPhone Air back camera 5.96mm f/1.6",
+      "settings": "f/1.6 · 1/1048s · ISO 50",
+      "tag": "",
+      "image": {
+        "url": "/photos/802d7c2b-9132-4de8-807a-841f63ba4b2d-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sources": [
+          {
+            "url": "/photos/802d7c2b-9132-4de8-807a-841f63ba4b2d-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/802d7c2b-9132-4de8-807a-841f63ba4b2d-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/802d7c2b-9132-4de8-807a-841f63ba4b2d-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/802d7c2b-9132-4de8-807a-841f63ba4b2d-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 1774649,
+        "outputBytes": 339718
+      }
+    },
+    {
+      "id": "0d0d11fe-1158-4fd1-86e5-427e9673a72b",
+      "group": "archive",
+      "categoryId": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "title": "红灯与旧楼",
+      "description": "红灯悬在街口，斜阳照在高高低低的楼面上，一排旧窗还亮着。",
+      "date": "2026.11.28",
+      "location": "",
+      "camera": "Apple iPhone Air",
+      "lens": "iPhone Air back camera 5.96mm f/1.6",
+      "settings": "f/1.6 · 1/1175s · ISO 50",
+      "tag": "",
+      "image": {
+        "url": "/photos/d15eeec8-d42a-40bb-a86d-4be7fb20dc59-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sources": [
+          {
+            "url": "/photos/d15eeec8-d42a-40bb-a86d-4be7fb20dc59-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/d15eeec8-d42a-40bb-a86d-4be7fb20dc59-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/d15eeec8-d42a-40bb-a86d-4be7fb20dc59-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/d15eeec8-d42a-40bb-a86d-4be7fb20dc59-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 2033319,
+        "outputBytes": 467474
+      }
+    },
+    {
+      "id": "5ad78349-6bf8-4b8c-9b8c-4b7a82e6b9ad",
+      "group": "archive",
+      "categoryId": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "title": "红墙前的斜光",
+      "description": "几道斜光穿过黄叶和深绿的枝条。红墙隔着一排树干，露出断续的几段。",
+      "date": "2026.11.16",
+      "location": "",
+      "camera": "RICOH GR",
+      "lens": "18.3 mm f/2.8",
+      "settings": "f/3.2 · 1/160s · ISO 320",
+      "tag": "",
+      "image": {
+        "url": "/photos/75e7ec99-1cb9-47f1-a16d-93ad4e520bac-2519.webp",
+        "width": 2519,
+        "height": 1881,
+        "sources": [
+          {
+            "url": "/photos/75e7ec99-1cb9-47f1-a16d-93ad4e520bac-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/75e7ec99-1cb9-47f1-a16d-93ad4e520bac-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/75e7ec99-1cb9-47f1-a16d-93ad4e520bac-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/75e7ec99-1cb9-47f1-a16d-93ad4e520bac-2519.webp",
+            "width": 2519
+          }
+        ],
+        "inputBytes": 3242239,
+        "outputBytes": 1609794
+      }
+    },
+    {
+      "id": "d182f95d-d0d8-4cf7-8d8b-b5f130ba8b28",
+      "group": "archive",
+      "categoryId": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "title": "花窗下晒太阳",
+      "description": "树影斜过一排花窗，有人坐在向阳的长椅上，行人从明暗之间走过。",
+      "date": "2026.11.19",
+      "location": "",
+      "camera": "Apple iPhone 16e",
+      "lens": "iPhone 16e back camera 4.2mm f/1.64",
+      "settings": "f/1.6 · 1/250s · ISO 20",
+      "tag": "",
+      "image": {
+        "url": "/photos/d2e8bfc6-cd6e-4e51-93ae-24e5e41ca146-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sources": [
+          {
+            "url": "/photos/d2e8bfc6-cd6e-4e51-93ae-24e5e41ca146-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/d2e8bfc6-cd6e-4e51-93ae-24e5e41ca146-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/d2e8bfc6-cd6e-4e51-93ae-24e5e41ca146-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/d2e8bfc6-cd6e-4e51-93ae-24e5e41ca146-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 3102252,
+        "outputBytes": 662460
+      }
+    },
+    {
+      "id": "0c832e9a-0626-4717-bd2a-60eff0fc6782",
+      "group": "archive",
+      "categoryId": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "title": "一池秋色",
+      "description": "水边的亭子半藏在树后，橙红的枝叶垂向池边，水里还能看见一小片倒影。",
+      "date": "2026.11.16",
+      "location": "",
+      "camera": "RICOH GR",
+      "lens": "18.3 mm f/2.8",
+      "settings": "f/3.5 · 1/250s · ISO 640",
+      "tag": "",
+      "image": {
+        "url": "/photos/d3ca25e5-21c3-4604-8cec-da849b6e9194-2536.webp",
+        "width": 2536,
+        "height": 1902,
+        "sources": [
+          {
+            "url": "/photos/d3ca25e5-21c3-4604-8cec-da849b6e9194-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/d3ca25e5-21c3-4604-8cec-da849b6e9194-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/d3ca25e5-21c3-4604-8cec-da849b6e9194-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/d3ca25e5-21c3-4604-8cec-da849b6e9194-2536.webp",
+            "width": 2536
+          }
+        ],
+        "inputBytes": 2572367,
+        "outputBytes": 1170814
+      }
+    },
+    {
+      "id": "a55a98d5-70ed-45c5-ba5c-24aa3262660b",
+      "group": "archive",
+      "categoryId": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "title": "树梢后的摩天轮",
+      "description": "枝条遮住了大半个白色轮架，枝间露出几只彩色座舱和一点蓝天。",
+      "date": "2026.01.16",
+      "location": "",
+      "camera": "SONY ZV-1",
+      "lens": "24-70mm F1.8-2.8",
+      "settings": "f/2.8 · 1/1600s · ISO 640",
+      "tag": "",
+      "image": {
+        "url": "/photos/52cd00cd-249e-4ade-9450-cbe4e71237fd-1536.webp",
+        "width": 1536,
+        "height": 2560,
+        "sources": [
+          {
+            "url": "/photos/52cd00cd-249e-4ade-9450-cbe4e71237fd-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/52cd00cd-249e-4ade-9450-cbe4e71237fd-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/52cd00cd-249e-4ade-9450-cbe4e71237fd-1536.webp",
+            "width": 1536
+          }
+        ],
+        "inputBytes": 3246530,
+        "outputBytes": 1043842
+      }
+    },
+    {
+      "id": "f5ff5e55-b1d0-4a74-a205-c6c231ae687a",
+      "group": "archive",
+      "categoryId": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "title": "灰瓦上的金叶",
+      "description": "透光的黄叶铺满树冠，画面下方只露出一线灰瓦，角落留着一串橙色数字。",
+      "date": "2026.11.19",
+      "location": "",
+      "camera": "Apple iPhone 16e",
+      "lens": "iPhone 16e back camera 4.2mm f/1.64",
+      "settings": "f/1.64 · 1/510s · ISO 25",
+      "tag": "",
+      "image": {
+        "url": "/photos/6f9f162f-c0eb-49d3-bd8d-e8b43b72ddc7-2560.webp",
+        "width": 2560,
+        "height": 1707,
+        "sources": [
+          {
+            "url": "/photos/6f9f162f-c0eb-49d3-bd8d-e8b43b72ddc7-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/6f9f162f-c0eb-49d3-bd8d-e8b43b72ddc7-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/6f9f162f-c0eb-49d3-bd8d-e8b43b72ddc7-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/6f9f162f-c0eb-49d3-bd8d-e8b43b72ddc7-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 3381943,
+        "outputBytes": 1058542
+      }
+    },
+    {
+      "id": "b3787c47-aadc-49fa-b636-f50153c1a9a9",
       "group": "2025",
+      "categoryId": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "title": "雾里的桥墩",
+      "description": "近处的木栈道没入树影，远处的桥墩一格格倒映在水里，几辆货车从雾中经过。",
+      "date": "2025.01.14",
+      "location": "",
+      "camera": "SONY ZV-1",
+      "lens": "24-70mm F1.8-2.8",
+      "settings": "f/2.8 · 1/320s · ISO 250",
+      "tag": "",
       "image": {
-        "url": "/photos/demo-1519501025264-65ba15a82390-1439.webp",
-        "width": 1439,
-        "height": 1800,
+        "url": "/photos/9774a6d6-a285-4b28-aaa5-74d2b93e6e27-2560.webp",
+        "width": 2560,
+        "height": 1920,
         "sources": [
           {
-            "url": "/photos/demo-1519501025264-65ba15a82390-480.webp",
+            "url": "/photos/9774a6d6-a285-4b28-aaa5-74d2b93e6e27-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1519501025264-65ba15a82390-960.webp",
+            "url": "/photos/9774a6d6-a285-4b28-aaa5-74d2b93e6e27-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1519501025264-65ba15a82390-1439.webp",
-            "width": 1439
+            "url": "/photos/9774a6d6-a285-4b28-aaa5-74d2b93e6e27-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/9774a6d6-a285-4b28-aaa5-74d2b93e6e27-2560.webp",
+            "width": 2560
           }
-        ]
+        ],
+        "inputBytes": 4506824,
+        "outputBytes": 650700
       }
     },
     {
-      "id": "y25-03",
-      "tag": "2025 ANNUAL",
-      "date": "2025.09",
-      "title": "黄昏公路",
-      "location": "WESTERN US",
-      "camera": "CONTAX G2",
-      "lens": "45mm f/2 · Portra 400",
-      "settings": "f/4.0 · 1/1000s · ISO 400",
+      "id": "9e2cda10-a98a-481b-bee3-55b4c59a290d",
+      "group": "2026",
+      "categoryId": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "title": "塘朗，往赤湾",
+      "description": "五号线的紫色站牌横过画面，玻璃门外的绿叶正亮着。",
+      "date": "",
+      "location": "塘朗站",
+      "camera": "RICOH GR",
+      "lens": "18.3 mm f/2.8",
+      "settings": "f/3.2 · 1/400s · ISO 640",
+      "tag": "",
+      "image": {
+        "url": "/photos/e7a11b00-c832-4f9f-a3d9-3ccad0625045-2560.webp",
+        "width": 2560,
+        "height": 1920,
+        "sources": [
+          {
+            "url": "/photos/e7a11b00-c832-4f9f-a3d9-3ccad0625045-480.webp",
+            "width": 480
+          },
+          {
+            "url": "/photos/e7a11b00-c832-4f9f-a3d9-3ccad0625045-960.webp",
+            "width": 960
+          },
+          {
+            "url": "/photos/e7a11b00-c832-4f9f-a3d9-3ccad0625045-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/e7a11b00-c832-4f9f-a3d9-3ccad0625045-2560.webp",
+            "width": 2560
+          }
+        ],
+        "inputBytes": 4217275,
+        "outputBytes": 1123592
+      }
+    },
+    {
+      "id": "1a7668fc-d5e8-4eac-9cfb-c45061fb919a",
       "group": "2025",
+      "categoryId": "a46e105a-0340-418c-aae5-b24d28646fc6",
+      "title": "碎浪之外",
+      "description": "近处的浪在深色礁石间碎开，远处的小船贴着左边的海平线。",
+      "date": "2025.01.15",
+      "location": "",
+      "camera": "SONY ZV-1",
+      "lens": "24-70mm F1.8-2.8",
+      "settings": "f/4.5 · 1/800s · ISO 200",
+      "tag": "",
       "image": {
-        "url": "/photos/demo-1494976388531-d1058494cdd8-1800.webp",
-        "width": 1800,
-        "height": 1200,
+        "url": "/photos/42888f8d-3953-4b97-b86c-e2af6b75eff4-2560.webp",
+        "width": 2560,
+        "height": 1920,
         "sources": [
           {
-            "url": "/photos/demo-1494976388531-d1058494cdd8-480.webp",
+            "url": "/photos/42888f8d-3953-4b97-b86c-e2af6b75eff4-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1494976388531-d1058494cdd8-960.webp",
+            "url": "/photos/42888f8d-3953-4b97-b86c-e2af6b75eff4-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1494976388531-d1058494cdd8-1440.webp",
-            "width": 1440
+            "url": "/photos/42888f8d-3953-4b97-b86c-e2af6b75eff4-1600.webp",
+            "width": 1600
           },
           {
-            "url": "/photos/demo-1494976388531-d1058494cdd8-1800.webp",
-            "width": 1800
+            "url": "/photos/42888f8d-3953-4b97-b86c-e2af6b75eff4-2560.webp",
+            "width": 2560
           }
-        ]
+        ],
+        "inputBytes": 4623392,
+        "outputBytes": 574668
       }
     },
     {
-      "id": "y25-04",
-      "tag": "2025 ANNUAL",
-      "date": "2025.11",
-      "title": "暮色云海",
-      "location": "OSAKA",
-      "camera": "SONY A7M4",
-      "lens": "35mm f/1.4 GM",
-      "settings": "f/2.8 · 1/400s · ISO 200",
+      "id": "6aea4876-e5a3-40fd-bb45-93f4dcce5bb7",
       "group": "2025",
+      "categoryId": "a46e105a-0340-418c-aae5-b24d28646fc6",
+      "title": "山色入海",
+      "description": "浅色礁石沿着山脚伸进海湾，小艇在蓝色水面上留下一道细白的尾迹。",
+      "date": "2025.01.15",
+      "location": "",
+      "camera": "SONY ZV-1",
+      "lens": "24-70mm F1.8-2.8",
+      "settings": "f/11 · 1/125s · ISO 200",
+      "tag": "",
       "image": {
-        "url": "/photos/demo-1470252649378-9c29740c9fa8-1800.webp",
-        "width": 1800,
-        "height": 1200,
+        "url": "/photos/11c0e99b-20e6-4bed-bf07-157aa347f7b6-2560.webp",
+        "width": 2560,
+        "height": 1920,
         "sources": [
           {
-            "url": "/photos/demo-1470252649378-9c29740c9fa8-480.webp",
+            "url": "/photos/11c0e99b-20e6-4bed-bf07-157aa347f7b6-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1470252649378-9c29740c9fa8-960.webp",
+            "url": "/photos/11c0e99b-20e6-4bed-bf07-157aa347f7b6-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1470252649378-9c29740c9fa8-1440.webp",
-            "width": 1440
+            "url": "/photos/11c0e99b-20e6-4bed-bf07-157aa347f7b6-1600.webp",
+            "width": 1600
           },
           {
-            "url": "/photos/demo-1470252649378-9c29740c9fa8-1800.webp",
-            "width": 1800
+            "url": "/photos/11c0e99b-20e6-4bed-bf07-157aa347f7b6-2560.webp",
+            "width": 2560
           }
-        ]
+        ],
+        "inputBytes": 5000069,
+        "outputBytes": 841940
       }
     },
     {
-      "id": "y24-01",
-      "tag": "2024 ANNUAL",
-      "date": "2024.04",
-      "title": "钢铁天际",
-      "location": "TOKYO",
-      "camera": "SONY A7M4",
-      "lens": "35mm f/1.4 GM",
-      "settings": "f/8.0 · 1/800s · ISO 100",
-      "group": "2024",
-      "image": {
-        "url": "/photos/demo-1486406146926-c627a92ad1ab-1800.webp",
-        "width": 1800,
-        "height": 1200,
-        "sources": [
-          {
-            "url": "/photos/demo-1486406146926-c627a92ad1ab-480.webp",
-            "width": 480
-          },
-          {
-            "url": "/photos/demo-1486406146926-c627a92ad1ab-960.webp",
-            "width": 960
-          },
-          {
-            "url": "/photos/demo-1486406146926-c627a92ad1ab-1440.webp",
-            "width": 1440
-          },
-          {
-            "url": "/photos/demo-1486406146926-c627a92ad1ab-1800.webp",
-            "width": 1800
-          }
-        ]
-      }
-    },
-    {
-      "id": "y24-02",
-      "tag": "2024 ANNUAL",
-      "date": "2024.08",
-      "title": "赛里木湖",
-      "location": "XINJIANG",
-      "camera": "SONY A7M4",
-      "lens": "24mm f/1.4 GM",
-      "settings": "f/5.6 · 1/1250s · ISO 100",
-      "group": "2024",
-      "image": {
-        "url": "/photos/demo-1464822759023-fed622ff2c3b-1800.webp",
-        "width": 1800,
-        "height": 1200,
-        "sources": [
-          {
-            "url": "/photos/demo-1464822759023-fed622ff2c3b-480.webp",
-            "width": 480
-          },
-          {
-            "url": "/photos/demo-1464822759023-fed622ff2c3b-960.webp",
-            "width": 960
-          },
-          {
-            "url": "/photos/demo-1464822759023-fed622ff2c3b-1440.webp",
-            "width": 1440
-          },
-          {
-            "url": "/photos/demo-1464822759023-fed622ff2c3b-1800.webp",
-            "width": 1800
-          }
-        ]
-      }
-    },
-    {
-      "id": "y24-03",
-      "tag": "2024 ANNUAL",
-      "date": "2024.11",
-      "title": "窗边咖啡",
-      "location": "CHENGDU",
-      "camera": "RICOH GR IIIx",
-      "lens": "40mm f/2.8",
-      "settings": "f/2.8 · 1/160s · ISO 400",
-      "group": "2024",
-      "image": {
-        "url": "/photos/demo-1495474472287-4d71bcdd2085-1800.webp",
-        "width": 1800,
-        "height": 1200,
-        "sources": [
-          {
-            "url": "/photos/demo-1495474472287-4d71bcdd2085-480.webp",
-            "width": 480
-          },
-          {
-            "url": "/photos/demo-1495474472287-4d71bcdd2085-960.webp",
-            "width": 960
-          },
-          {
-            "url": "/photos/demo-1495474472287-4d71bcdd2085-1440.webp",
-            "width": 1440
-          },
-          {
-            "url": "/photos/demo-1495474472287-4d71bcdd2085-1800.webp",
-            "width": 1800
-          }
-        ]
-      }
-    },
-    {
-      "id": "c01",
-      "tag": "日常",
-      "title": "午后窗光",
-      "date": "2026.04",
-      "location": "SHANGHAI",
-      "camera": "RICOH GR IIIx",
-      "lens": "40mm f/2.8",
-      "settings": "f/2.8 · 1/125s · ISO 400",
+      "id": "466711cd-20ce-430b-9400-3711f9c26b93",
       "group": "archive",
-      "categoryId": "daily",
+      "categoryId": "3dd4bf80-4bc2-4068-8321-12eaf1a8e376",
+      "title": "看日落的人",
+      "description": "有人举起手机，有人倚着栏杆。沿着红色取景框望出去，还能看见晚霞里的桥和塔吊。",
+      "date": "2026.08.29",
+      "location": "",
+      "camera": "Panasonic DMC-G8",
+      "lens": "LUMIX G VARIO 45-150/F4.0-5.6",
+      "settings": "f/4.5 · 1/320s · ISO 640",
+      "tag": "",
       "image": {
-        "url": "/photos/demo-1495474472287-4d71bcdd2085-1800.webp",
-        "width": 1800,
-        "height": 1200,
+        "url": "/photos/e3611607-28cd-4f2d-b6cd-8207814d1aef-2560.webp",
+        "width": 2560,
+        "height": 1946,
         "sources": [
           {
-            "url": "/photos/demo-1495474472287-4d71bcdd2085-480.webp",
+            "url": "/photos/e3611607-28cd-4f2d-b6cd-8207814d1aef-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1495474472287-4d71bcdd2085-960.webp",
+            "url": "/photos/e3611607-28cd-4f2d-b6cd-8207814d1aef-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1495474472287-4d71bcdd2085-1440.webp",
-            "width": 1440
+            "url": "/photos/e3611607-28cd-4f2d-b6cd-8207814d1aef-1600.webp",
+            "width": 1600
           },
           {
-            "url": "/photos/demo-1495474472287-4d71bcdd2085-1800.webp",
-            "width": 1800
+            "url": "/photos/e3611607-28cd-4f2d-b6cd-8207814d1aef-2560.webp",
+            "width": 2560
           }
-        ]
+        ],
+        "inputBytes": 4207827,
+        "outputBytes": 477396
       }
     },
     {
-      "id": "c02",
-      "tag": "PORTRA 400",
-      "title": "加州公路",
-      "date": "2026.06",
-      "location": "CALIFORNIA",
-      "camera": "CONTAX G2",
-      "lens": "45mm f/2",
-      "settings": "f/2.8 · 1/500s · ISO 400",
+      "id": "21c23ebe-1526-4d55-96dc-a0dcab84d109",
       "group": "archive",
-      "categoryId": "film",
+      "categoryId": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "title": "光落在草地上",
+      "description": "日光从交错的枝叶里漏下来，斜斜照过树下的草地。",
+      "date": "2026.11.28",
+      "location": "",
+      "camera": "",
+      "lens": "",
+      "settings": "f/4 · 1/200s · ISO 800",
+      "tag": "",
       "image": {
-        "url": "/photos/demo-1494976388531-d1058494cdd8-1800.webp",
-        "width": 1800,
-        "height": 1200,
+        "url": "/photos/c14c9918-9669-455f-a9b1-2adb9f6af5c7-2560.webp",
+        "width": 2560,
+        "height": 1923,
         "sources": [
           {
-            "url": "/photos/demo-1494976388531-d1058494cdd8-480.webp",
+            "url": "/photos/c14c9918-9669-455f-a9b1-2adb9f6af5c7-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1494976388531-d1058494cdd8-960.webp",
+            "url": "/photos/c14c9918-9669-455f-a9b1-2adb9f6af5c7-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1494976388531-d1058494cdd8-1440.webp",
-            "width": 1440
+            "url": "/photos/c14c9918-9669-455f-a9b1-2adb9f6af5c7-1600.webp",
+            "width": 1600
           },
           {
-            "url": "/photos/demo-1494976388531-d1058494cdd8-1800.webp",
-            "width": 1800
+            "url": "/photos/c14c9918-9669-455f-a9b1-2adb9f6af5c7-2560.webp",
+            "width": 2560
           }
-        ]
+        ],
+        "inputBytes": 4224709,
+        "outputBytes": 1513566
       }
     },
     {
-      "id": "c03",
-      "tag": "日常",
-      "title": "城市几何",
-      "date": "2026.08",
-      "location": "SHENZHEN",
-      "camera": "SONY A7M4",
-      "lens": "35mm f/1.4 GM",
-      "settings": "f/5.6 · 1/1600s · ISO 100",
-      "group": "archive",
-      "categoryId": "daily",
+      "id": "065a47cc-7448-4646-9a34-20e084964838",
+      "group": "2025",
+      "categoryId": "c289120a-d634-451b-83a1-170e64eae360",
+      "title": "晚光里的白鸥",
+      "description": "远山已经暗成一片灰蓝，暖光还照着礁石上的白鸥，几只水鸟从近处游过。",
+      "date": "2025.01.10",
+      "location": "",
+      "camera": "SONY ZV-1",
+      "lens": "24-70mm F1.8-2.8",
+      "settings": "f/2.8 · 1/2000s · ISO 320",
+      "tag": "",
       "image": {
-        "url": "/photos/demo-1486406146926-c627a92ad1ab-1800.webp",
-        "width": 1800,
-        "height": 1200,
+        "url": "/photos/0151819b-dbd2-4745-b3f4-91c149a96805-1920.webp",
+        "width": 1920,
+        "height": 2560,
         "sources": [
           {
-            "url": "/photos/demo-1486406146926-c627a92ad1ab-480.webp",
+            "url": "/photos/0151819b-dbd2-4745-b3f4-91c149a96805-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1486406146926-c627a92ad1ab-960.webp",
+            "url": "/photos/0151819b-dbd2-4745-b3f4-91c149a96805-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1486406146926-c627a92ad1ab-1440.webp",
-            "width": 1440
+            "url": "/photos/0151819b-dbd2-4745-b3f4-91c149a96805-1600.webp",
+            "width": 1600
           },
           {
-            "url": "/photos/demo-1486406146926-c627a92ad1ab-1800.webp",
-            "width": 1800
+            "url": "/photos/0151819b-dbd2-4745-b3f4-91c149a96805-1920.webp",
+            "width": 1920
           }
-        ]
+        ],
+        "inputBytes": 7098496,
+        "outputBytes": 950820
       }
     },
     {
-      "id": "c04",
-      "tag": "FUJI C200",
-      "title": "山谷青雾",
-      "date": "2026.09",
-      "location": "YOSEMITE",
-      "camera": "CONTAX G2",
-      "lens": "28mm f/2.8",
-      "settings": "f/5.6 · 1/250s · ISO 200",
+      "id": "f521f245-b2ac-4108-b1d3-53c3411aae6e",
       "group": "archive",
-      "categoryId": "film",
+      "categoryId": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "title": "树下的蓝牌",
+      "description": "逆光照亮了深处的枝叶，近处的树荫里立着一块蓝色指示牌。",
+      "date": "2026.09.26",
+      "location": "",
+      "camera": "Panasonic DMC-G8",
+      "lens": "LUMIX G VARIO 45-150/F4.0-5.6",
+      "settings": "f/5.6 · 1/125s · ISO 640",
+      "tag": "",
       "image": {
-        "url": "/photos/demo-1506744038136-46273834b3fb-1800.webp",
-        "width": 1800,
-        "height": 1201,
+        "url": "/photos/bb642beb-ae3e-4cd0-b65c-7a7eeff7a75d-2560.webp",
+        "width": 2560,
+        "height": 1922,
         "sources": [
           {
-            "url": "/photos/demo-1506744038136-46273834b3fb-480.webp",
+            "url": "/photos/bb642beb-ae3e-4cd0-b65c-7a7eeff7a75d-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1506744038136-46273834b3fb-960.webp",
+            "url": "/photos/bb642beb-ae3e-4cd0-b65c-7a7eeff7a75d-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1506744038136-46273834b3fb-1440.webp",
-            "width": 1440
+            "url": "/photos/bb642beb-ae3e-4cd0-b65c-7a7eeff7a75d-1600.webp",
+            "width": 1600
           },
           {
-            "url": "/photos/demo-1506744038136-46273834b3fb-1800.webp",
-            "width": 1800
+            "url": "/photos/bb642beb-ae3e-4cd0-b65c-7a7eeff7a75d-2560.webp",
+            "width": 2560
           }
-        ]
+        ],
+        "inputBytes": 8360754,
+        "outputBytes": 1205838
       }
     },
     {
-      "id": "c05",
-      "tag": "MOTION · 00:42",
-      "title": "雨城延时",
-      "date": "2026.10",
-      "location": "HONG KONG",
-      "camera": "SONY A7M4",
-      "lens": "35mm f/1.4 · 4K 60P",
-      "settings": "S-Log3 · 1/120s · ISO 800",
+      "id": "746e75fc-8eb3-44ec-af54-c32bc8e7327a",
       "group": "archive",
-      "categoryId": "motion",
+      "categoryId": "1cfbdc19-a102-497d-91c9-ec3bb9b74d9d",
+      "title": "灰墙前的红枫",
+      "description": "红枫在灰墙前展开，左上角的几枝黄叶和身后的深绿把红色衬得更亮。",
+      "date": "2026.11.16",
+      "location": "",
+      "camera": "RICOH GR",
+      "lens": "18.3 mm f/2.8",
+      "settings": "f/3.2 · 1/160s · ISO 320",
+      "tag": "",
       "image": {
-        "url": "/photos/demo-1519501025264-65ba15a82390-1439.webp",
-        "width": 1439,
-        "height": 1800,
+        "url": "/photos/854857ef-f7bb-4887-89af-481de6c5a21c-2560.webp",
+        "width": 2560,
+        "height": 1920,
         "sources": [
           {
-            "url": "/photos/demo-1519501025264-65ba15a82390-480.webp",
+            "url": "/photos/854857ef-f7bb-4887-89af-481de6c5a21c-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1519501025264-65ba15a82390-960.webp",
+            "url": "/photos/854857ef-f7bb-4887-89af-481de6c5a21c-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1519501025264-65ba15a82390-1439.webp",
-            "width": 1439
+            "url": "/photos/854857ef-f7bb-4887-89af-481de6c5a21c-1600.webp",
+            "width": 1600
+          },
+          {
+            "url": "/photos/854857ef-f7bb-4887-89af-481de6c5a21c-2560.webp",
+            "width": 2560
           }
-        ]
-      }
-    },
-    {
-      "id": "c06",
-      "tag": "CINESTILL 800T",
-      "title": "海湾暮色",
-      "date": "2026.11",
-      "location": "OSAKA",
-      "camera": "CONTAX G2",
-      "lens": "45mm f/2",
-      "settings": "f/4.0 · 1/125s · ISO 800",
-      "group": "archive",
-      "categoryId": "film",
-      "image": {
-        "url": "/photos/demo-1470252649378-9c29740c9fa8-1800.webp",
-        "width": 1800,
-        "height": 1200,
-        "sources": [
-          {
-            "url": "/photos/demo-1470252649378-9c29740c9fa8-480.webp",
-            "width": 480
-          },
-          {
-            "url": "/photos/demo-1470252649378-9c29740c9fa8-960.webp",
-            "width": 960
-          },
-          {
-            "url": "/photos/demo-1470252649378-9c29740c9fa8-1440.webp",
-            "width": 1440
-          },
-          {
-            "url": "/photos/demo-1470252649378-9c29740c9fa8-1800.webp",
-            "width": 1800
-          }
-        ]
+        ],
+        "inputBytes": 8518724,
+        "outputBytes": 1621594
       }
     }
   ],
@@ -553,5 +1100,23 @@
     "xiaohongshu": "",
     "bilibili": "",
     "website": "https://www.leoenchanted.top/"
-  }
+  },
+  "equipment": [
+    {
+      "name": "LUMIX G85",
+      "label": "DIGITAL"
+    },
+    {
+      "name": "RICHO GR",
+      "label": "DIGTAL"
+    },
+    {
+      "name": "IPHONE AIR",
+      "label": "PHONE"
+    },
+    {
+      "name": "REALME GT8 PRO",
+      "label": "PHONE"
+    }
+  ]
 }
