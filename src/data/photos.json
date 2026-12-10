@@ -30,37 +30,42 @@
   "photos": [
     {
       "id": "y26-01",
-      "date": "2026.01",
-      "title": "雪线星轨",
-      "location": "HOKKAIDO",
-      "camera": "SONY A7M4",
-      "lens": "24mm f/1.4 GM",
-      "settings": "f/1.8 · 15s · ISO 1600",
+      "date": "2026.12",
+      "title": "城市一角",
+      "location": "SHENZHEN",
+      "camera": "RICHO GR",
+      "lens": "",
+      "settings": "",
       "aura": "radial-gradient(circle at 65% 45%, rgba(42, 95, 185, 0.22) 0%, rgba(6, 6, 8, 0) 65%)",
       "group": "2026",
       "image": {
-        "url": "/photos/demo-1519681393784-d120267933ba-1800.webp",
-        "width": 1800,
-        "height": 1201,
+        "url": "/photos/2b96c89b-c0d7-4ecb-a653-016fdaa4c7e7-2550.webp",
+        "width": 2550,
+        "height": 1905,
         "sources": [
           {
-            "url": "/photos/demo-1519681393784-d120267933ba-480.webp",
+            "url": "/photos/2b96c89b-c0d7-4ecb-a653-016fdaa4c7e7-480.webp",
             "width": 480
           },
           {
-            "url": "/photos/demo-1519681393784-d120267933ba-960.webp",
+            "url": "/photos/2b96c89b-c0d7-4ecb-a653-016fdaa4c7e7-960.webp",
             "width": 960
           },
           {
-            "url": "/photos/demo-1519681393784-d120267933ba-1440.webp",
-            "width": 1440
+            "url": "/photos/2b96c89b-c0d7-4ecb-a653-016fdaa4c7e7-1600.webp",
+            "width": 1600
           },
           {
-            "url": "/photos/demo-1519681393784-d120267933ba-1800.webp",
-            "width": 1800
+            "url": "/photos/2b96c89b-c0d7-4ecb-a653-016fdaa4c7e7-2550.webp",
+            "width": 2550
           }
-        ]
-      }
+        ],
+        "inputBytes": 2865172,
+        "outputBytes": 1370738
+      },
+      "categoryId": "daily",
+      "description": "傍晚来到城市一角进行拍照",
+      "tag": ""
     },
     {
       "id": "y26-02",
