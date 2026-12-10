@@ -2,19 +2,23 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { AnnualSlide, CollectionCard, PhotoCard, FEATURED_YEAR, count } from '@/gallery/cards';
 import { GalleryMotion } from '@/gallery/motion';
+import { contactFields, getContacts } from '@/data/contacts';
 
 export default async function GalleryPage() {
-  const { photos, categories, collections } = JSON.parse(
+  const { photos, categories, collections, contacts } = JSON.parse(
     await readFile(join(process.cwd(), 'src/data/photos.json'), 'utf8')
   );
   const byGroup = Object.groupBy(photos, (photo) => photo.group);
   const featured = byGroup[FEATURED_YEAR] || [];
-  const archive = byGroup.archive || [];
+  const categoryById = new Map(categories.map((category) => [category.id, category]));
+  const archive = photos.filter(({ group, categoryId }) => group === 'archive' || categoryById.has(categoryId));
+  const contactValues = getContacts(contacts);
+  const contactLinks = contactFields.filter(({ key }) => contactValues[key]);
   const years = collections.map(({ year }) => year);
-  const navCategories = ['film', 'motion'].map((id) => categories.find((category) => category.id === id)).filter(Boolean);
+  const navCategories = ['film', 'motion'].map((id) => categoryById.get(id)).filter(Boolean);
   const details = photos.map(({ id, image, title, description, tag, date, location, camera, lens, settings, group, categoryId }) => ({
     id, image, title, description, date, location, camera, lens, settings,
-    tag: tag || (group === 'archive' ? categories.find(({ id }) => id === categoryId)?.label || 'ARCHIVE' : `${group} ANNUAL`),
+    tag: tag || (group === 'archive' ? categoryById.get(categoryId)?.label || 'ARCHIVE' : `${group} ANNUAL`),
   }));
 
   return (
@@ -226,7 +230,7 @@ export default async function GalleryPage() {
           </div>
 
           <div id="archive-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-7">
-            {archive.map((photo) => <PhotoCard key={photo.id} photo={photo} category={categories.find(({ id }) => id === photo.categoryId)} archive />)}
+            {archive.map((photo) => <PhotoCard key={photo.id} photo={photo} category={categoryById.get(photo.categoryId)} archive />)}
           </div>
           <p id="archive-empty" className="text-dim" hidden={archive.length > 0}>此分类暂无照片</p>
         </section>
@@ -252,15 +256,24 @@ export default async function GalleryPage() {
               </div>
 
               <div className="md:col-span-3 flex flex-col justify-between">
-                <div>
-                  <p className="font-mono text-[10px] tracking-[0.25em] text-dim uppercase mb-5">Contact</p>
-                  <div className="flex flex-col gap-3 font-mono text-xs tracking-widest">
-                    <a href="mailto:hello@lleo.photo" className="hover:text-brass transition-colors" data-cursor="pointer">HELLO@LLEO.PHOTO ↗</a>
-                    <a href="#" className="text-dim hover:text-ink transition-colors" data-cursor="pointer">INSTAGRAM ↗</a>
-                    <a href="#" className="text-dim hover:text-ink transition-colors" data-cursor="pointer">XIAOHONGSHU ↗</a>
-                    <a href="#" className="text-dim hover:text-ink transition-colors" data-cursor="pointer">BILIBILI ↗</a>
+                {contactLinks.length > 0 && (
+                  <div>
+                    <p className="font-mono text-[10px] tracking-[0.25em] text-dim uppercase mb-5">Contact</p>
+                    <div className="flex flex-col gap-3 font-mono text-xs tracking-widest uppercase">
+                      {contactLinks.map(({ key, label }) => {
+                        const value = contactValues[key];
+                        const isEmail = key === 'email';
+                        const href = isEmail ? `mailto:${value.split('@').map(encodeURIComponent).join('@')}` : value;
+                        return (
+                          <a key={key} href={href} target={isEmail ? undefined : '_blank'} rel={isEmail ? undefined : 'noopener noreferrer'}
+                            className="break-words text-dim hover:text-brass transition-colors" data-cursor="pointer">
+                            {isEmail ? value : label} ↗
+                          </a>
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                )}
 
                 <button id="back-top" className="mt-10 md:mt-0 self-start font-mono text-[10px] tracking-[0.25em] uppercase px-4 py-2 rounded-full border border-white/15 hover:border-brass hover:text-brass transition-colors" data-cursor="pointer">
                   ↑ TOP

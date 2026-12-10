@@ -83,13 +83,19 @@ export function CollectionCard({ collection, photos }) {
 export function PhotoCard({ photo, archive = false, category }) {
   const badgeClass = category?.id === 'motion' ? 'text-red-300 border-red-400/35'
     : category?.id === 'film' ? 'text-brass border-brass/35' : 'text-ink/80 border-white/15';
-  const tag = photo.tag || category?.label;
+  const year = archive && /^\d{4}$/.test(photo.group) ? photo.group : '';
+  const tag = year ? category?.label : photo.tag || category?.label;
   return (
     <button type="button" className={`${archive ? 'archive-card ' : ''}surface-card rounded-xl overflow-hidden group interactive flex flex-col text-left`}
       data-type={photo.categoryId || ''} data-photo-id={photo.id} data-cursor="view"
       data-cursor-text={archive ? category?.id === 'motion' ? 'PLAY' : 'VIEW' : 'EXIF'}>
       <div className="relative aspect-[4/3] w-full overflow-hidden bg-panel">
-        {archive && tag && <span className={`absolute top-3.5 left-3.5 z-10 px-2.5 py-1 rounded-full bg-base/80 border ${badgeClass} font-mono text-[9px] tracking-[0.2em] uppercase`}>{tag}</span>}
+        {archive && (
+          <div className="absolute inset-x-3.5 top-3.5 z-10 flex flex-wrap items-start gap-2 font-mono text-[9px] tracking-[0.2em]">
+            {tag && <span className={`max-w-full truncate px-2.5 py-1 rounded-full bg-base/80 border ${badgeClass} uppercase`}>{tag}</span>}
+            {year && <span className="shrink-0 ml-auto px-2.5 py-1 rounded-full bg-base/80 border border-brass/35 text-brass">{year} 年度</span>}
+          </div>
+        )}
         <GalleryImage image={photo.image} alt={photo.title} sizes="(min-width: 1024px) min(30vw, 450px), (min-width: 640px) 45vw, calc(100vw - 40px)"
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       </div>
