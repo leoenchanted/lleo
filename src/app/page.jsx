@@ -1,11 +1,15 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { AnnualSlide, CollectionCard, PhotoCard, FEATURED_YEAR, count } from '@/gallery/cards';
+import { AnnualSlide, CollectionCard, PhotoCard, FEATURED_YEAR, count, photoBatchSize } from '@/gallery/cards';
 import { GalleryMotion } from '@/gallery/motion';
+import { GalleryStats } from '@/analytics/stats';
+import { analyticsConfigured, recordsVisits } from '@/analytics/store';
 import { contactFields, getContacts } from '@/data/contacts';
 import { getEquipment } from '@/data/equipment';
 
 export default async function GalleryPage() {
+  const hasAnalytics = analyticsConfigured();
+  const trackingEnabled = hasAnalytics && recordsVisits();
   const { photos, categories, collections, contacts, equipment } = JSON.parse(
     await readFile(join(process.cwd(), 'src/data/photos.json'), 'utf8')
   );
@@ -232,9 +236,18 @@ export default async function GalleryPage() {
           </div>
 
           <div id="archive-grid" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-7">
-            {archive.map((photo) => <PhotoCard key={photo.id} photo={photo} category={categoryById.get(photo.categoryId)} archive />)}
+            {archive.slice(0, photoBatchSize).map((photo) => <PhotoCard key={photo.id} photo={photo} category={categoryById.get(photo.categoryId)} archive />)}
+          </div>
+          <div id="archive-reserve" hidden>
+            {archive.slice(photoBatchSize).map((photo) => <PhotoCard key={photo.id} photo={photo} category={categoryById.get(photo.categoryId)} archive deferred />)}
           </div>
           <p id="archive-empty" className="text-dim" hidden={archive.length > 0}>此分类暂无照片</p>
+          <div className="text-center">
+            <button id="archive-more" type="button" hidden aria-controls="archive-grid" data-cursor="pointer"
+              className="mt-8 rounded-full border border-white/15 px-5 py-2.5 text-xs tracking-widest text-ink/85 transition-colors hover:border-brass hover:text-brass">
+              显示更多照片
+            </button>
+          </div>
         </section>
 
         {/* 04 · LLEO & EQUIPMENT */}
@@ -289,6 +302,8 @@ export default async function GalleryPage() {
               </div>
             </div>
 
+            {hasAnalytics && <GalleryStats trackingEnabled={trackingEnabled} />}
+
             <div className="pt-6 border-t border-white/10 flex justify-between items-center font-mono text-[10px] tracking-[0.2em] text-dim">
               <span>© 2026 lleo</span>
               <span>PHOTOGRAPHY ARCHIVE</span>
@@ -310,6 +325,12 @@ export default async function GalleryPage() {
         </div>
         <div className="flex-1 overflow-y-auto px-6 md:px-14 py-10" data-lenis-prevent>
           <div id="ym-grid" className="max-w-[1480px] mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 lg:gap-7"></div>
+          <div className="text-center">
+            <button id="ym-more" type="button" hidden aria-controls="ym-grid" data-cursor="pointer"
+              className="mt-8 rounded-full border border-white/15 px-5 py-2.5 text-xs tracking-widest text-ink/85 transition-colors hover:border-brass hover:text-brass">
+              显示更多照片
+            </button>
+          </div>
         </div>
       </div>
 
@@ -351,12 +372,12 @@ export default async function GalleryPage() {
       {collections.map(({ year, title }) => (
         <div hidden key={year} id={`collection-${year}`} data-title={title}>
           {byGroup[year]?.length
-            ? byGroup[year].map((photo) => <PhotoCard key={photo.id} photo={photo} />)
+            ? byGroup[year].map((photo) => <PhotoCard key={photo.id} photo={photo} deferred />)
             : <p className="text-dim">此合集暂无照片</p>}
         </div>
       ))}
       <noscript><style>{'#preloader, #cursor { display: none } body, a, button { cursor: auto !important }'}</style></noscript>
-      <GalleryMotion details={details} />
+      <GalleryMotion details={details} analyticsEnabled={trackingEnabled} />
     </>
   );
 }

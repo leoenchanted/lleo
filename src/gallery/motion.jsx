@@ -5,11 +5,21 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { Flip } from 'gsap/dist/Flip';
 import Lenis from 'lenis';
+import { trackPhotoOpen } from '@/analytics/browser';
+import { photoBatchSize } from './cards';
 
 const get = (id) => document.getElementById(id);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const wideNavigation = '(min-width: 768px)';
 const desktopPointer = '(min-width: 1024px) and (pointer: fine)';
+
+function activateImage(container) {
+  const image = container.querySelector('img[data-src]');
+  if (!image) return;
+  if (image.dataset.srcset) image.srcset = image.dataset.srcset;
+  image.src = image.dataset.src;
+  delete image.dataset.src;
+}
 
 function textureGrain() {
   const canvas = document.createElement('canvas');
@@ -50,13 +60,7 @@ function initDepth({ listen, scrollTo, reduced }) {
       ruler[i].classList.toggle('text-base', selected);
       ruler[i].classList.toggle('text-dim', !selected);
       ruler[i].setAttribute('aria-pressed', String(selected));
-      if (Math.abs(i - index) > 1) return;
-      const img = item.querySelector('img[data-src]');
-      if (img) {
-        if (img.dataset.srcset) img.srcset = img.dataset.srcset;
-        img.src = img.dataset.src;
-        delete img.dataset.src;
-      }
+      if (Math.abs(i - index) <= 1) activateImage(item);
     });
     const left = ruler[index].offsetLeft - ruler[0].offsetLeft;
     const right = left + ruler[index].offsetWidth;
@@ -145,10 +149,53 @@ function initDesktopPointer(stage, reduced) {
   };
 }
 
+function initPhotoPager(grid, more, listen, { initial = [], onChange } = {}) {
+  let cards = initial;
+  let lastClick = -Infinity;
+  more.hidden = grid.childElementCount >= cards.length;
+
+  function showBatch(reset) {
+    const start = reset ? 0 : grid.childElementCount;
+    const batch = cards.slice(start, start + photoBatchSize);
+    if (reset) grid.replaceChildren(...batch);
+    else grid.append(...batch);
+    batch.forEach(activateImage);
+    more.hidden = grid.childElementCount >= cards.length;
+    onChange?.();
+    return batch[0];
+  }
+
+  listen(more, 'click', () => {
+    const now = performance.now();
+    if (now - lastClick < 200) return;
+    lastClick = now;
+    showBatch(false)?.focus({ preventScroll: true });
+  });
+  return (nextCards) => {
+    cards = nextCards;
+    showBatch(true);
+  };
+}
+
 function initFilters({ listen, reduced }) {
   const buttons = all('.filter-btn');
-  const cards = all('.archive-card');
+  const grid = get('archive-grid');
+  const initial = [...grid.children];
+  const cards = [...initial, ...Array.from(get('archive-reserve').children, (card) => card.cloneNode(true))];
+  let current = 'all';
+  let refreshFrame;
+  let animation;
+  const showMatches = initPhotoPager(grid, get('archive-more'), listen, {
+    initial: cards,
+    onChange: () => {
+      cancelAnimationFrame(refreshFrame);
+      refreshFrame = requestAnimationFrame(() => ScrollTrigger.refresh());
+    },
+  });
+
   function apply(filter) {
+    if (filter === current) return;
+    current = filter;
     buttons.forEach((button) => {
       const selected = button.dataset.filter === filter;
       button.setAttribute('aria-pressed', String(selected));
@@ -156,31 +203,35 @@ function initFilters({ listen, reduced }) {
       ['border', 'border-white/15', 'text-ink/75', 'hover:border-white/40'].forEach((style) => button.classList.toggle(style, !selected));
     });
     get('grain-layer').classList.toggle('boost', filter === 'film');
-    const state = reduced || !cards.length ? null : Flip.getState(cards);
-    let visible = 0;
-    cards.forEach((card) => {
-      const shown = filter === 'all' || card.dataset.type === filter;
-      card.style.display = shown ? 'flex' : 'none';
-      visible += Number(shown);
+    animation?.progress(1).kill();
+    const state = reduced || !grid.childElementCount ? null : Flip.getState([...grid.children]);
+    const matches = filter === 'all' ? cards : cards.filter((card) => card.dataset.type === filter);
+    showMatches(matches);
+    get('archive-empty').hidden = matches.length > 0;
+    if (state && matches.length) animation = Flip.from(state, {
+      targets: [...grid.children], duration: 0.4, scale: true, ease: 'power3.inOut',
     });
-    get('archive-empty').hidden = visible > 0;
-    if (state) Flip.from(state, {
-      duration: 0.55, scale: true, ease: 'power3.inOut', stagger: 0.025,
-      onComplete: () => ScrollTrigger.refresh(),
-    });
-    else ScrollTrigger.refresh();
   }
   buttons.forEach((button) => listen(button, 'click', () => apply(button.dataset.filter)));
-  return apply;
+  return {
+    apply,
+    cleanup() {
+      animation?.progress(1).kill();
+      cancelAnimationFrame(refreshFrame);
+      if (current !== 'all' || grid.childElementCount !== initial.length) grid.replaceChildren(...initial);
+    },
+  };
 }
 
-function initDialogs(details, { listen, lenis, reduced, navigate }) {
+function initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabled }) {
   const photographs = new Map(details.map((photo) => [photo.id, photo]));
   const menu = get('mobile-menu');
   const menuToggle = get('mobile-menu-toggle');
   const menuClose = get('mobile-menu-close');
   const desktopNavigation = matchMedia(wideNavigation);
   const year = get('year-modal');
+  const yearGrid = get('ym-grid');
+  const showYearBatch = initPhotoPager(yearGrid, get('ym-more'), listen);
   const lightbox = get('lightbox');
   const img = get('lb-img');
   const hud = get('lb-hud');
@@ -243,14 +294,15 @@ function initDialogs(details, { listen, lenis, reduced, navigate }) {
       const collection = get(`collection-${value}`);
       get('ym-year').textContent = value;
       get('ym-title').textContent = collection.dataset.title;
-      get('ym-grid').replaceChildren(...Array.from(collection.children, (card) => card.cloneNode(true)));
+      showYearBatch(Array.from(collection.children, (card) => card.cloneNode(true)));
       show(year, yearButton, get('ym-close'), 0.3);
+      yearGrid.parentElement.scrollTop = 0;
       return;
     }
 
     const button = event.target.closest('[data-photo-id]');
     const photo = photographs.get(button?.dataset.photoId);
-    if (!photo) return;
+    if (!photo || stack.at(-1)?.dialog === lightbox) return;
     const { image } = photo;
     img.alt = photo.title;
     const aspectRatio = image.width / image.height;
@@ -263,6 +315,7 @@ function initDialogs(details, { listen, lenis, reduced, navigate }) {
     description.textContent = photo.description || '';
     description.hidden = !photo.description;
     show(lightbox, button, get('lb-close'), 0.25);
+    if (analyticsEnabled) trackPhotoOpen(photo.id);
     if (!reduced) gsap.fromTo(img, { scale: 0.96, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: 'power3.out', overwrite: true });
   });
 
@@ -323,7 +376,7 @@ function intro(reduced) {
     .from('.hero-fade', { opacity: 0, y: 14, duration: 0.65, stagger: 0.08, ease: 'power2.out' }, '-=0.5');
 }
 
-export function GalleryMotion({ details }) {
+export function GalleryMotion({ details, analyticsEnabled }) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger, Flip);
     // Refresh using the stable canvas height, so browser chrome movement doesn't re-pin the gallery.
@@ -351,6 +404,7 @@ export function GalleryMotion({ details }) {
     const canvas = get('webgl-stage');
     const desktopMedia = gsap.matchMedia();
     let cleanDialogs;
+    let cleanFilters;
     let resizeTimer;
     let viewportWidth = window.innerWidth;
     let viewportHeight = canvas.clientHeight || window.innerHeight;
@@ -433,7 +487,7 @@ export function GalleryMotion({ details }) {
       if (!reduced) {
         for (const [selector, grid, y, duration, stagger, start] of [
           ['.past-year-card', '#past-years-grid', 40, 0.8, 0.14, 'top 84%'],
-          ['.archive-card', '#archive-grid', 36, 0.7, 0.07, 'top 85%'],
+          ['#archive-grid .archive-card', '#archive-grid', 36, 0.7, 0.07, 'top 85%'],
         ]) {
           if (document.querySelector(selector)) gsap.from(selector, {
             y, opacity: 0, duration, stagger, ease: 'power3.out', force3D: true,
@@ -442,7 +496,8 @@ export function GalleryMotion({ details }) {
         }
       }
 
-      const apply = initFilters({ listen, reduced });
+      const { apply, cleanup } = initFilters({ listen, reduced });
+      cleanFilters = cleanup;
       function navigate(link, focusTarget = false) {
         const target = get(link.hash.slice(1));
         if (!target) return;
@@ -455,7 +510,7 @@ export function GalleryMotion({ details }) {
         navigate(link);
       }));
       listen(get('back-top'), 'click', () => scrollTo(0, 1.2));
-      cleanDialogs = initDialogs(details, { listen, lenis, reduced, navigate });
+      cleanDialogs = initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabled });
       desktopMedia.add(desktopPointer, () => initDesktopPointer(stage, reduced));
       intro(reduced);
     });
@@ -464,6 +519,7 @@ export function GalleryMotion({ details }) {
       controller.abort();
       clearTimeout(resizeTimer);
       cleanDialogs?.();
+      cleanFilters?.();
       desktopMedia.revert();
       context.revert();
       if (lenis) {
@@ -471,7 +527,7 @@ export function GalleryMotion({ details }) {
         lenis.destroy();
       }
     };
-  }, [details]);
+  }, [details, analyticsEnabled]);
 
   return null;
 }

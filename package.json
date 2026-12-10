@@ -8,7 +8,9 @@
   },
   "scripts": {
     "dev": "next dev --hostname 127.0.0.1",
-    "build": "next build"
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "analytics:setup": "node scripts/setup-analytics.mjs"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-sc": "^5.3.2",
@@ -19,6 +21,7 @@
     "gsap": "^3.12.5",
     "lenis": "^1.1.18",
     "next": "^16.5.1",
+    "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.128.0"

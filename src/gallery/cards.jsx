@@ -1,15 +1,17 @@
 export const FEATURED_YEAR = '2026';
+export const photoBatchSize = 12;
 export const count = (number) => String(number).padStart(2, '0');
 
 export function responsiveSources(image) {
   return (image.sources || []).map(({ url, width }) => `${url} ${width}w`).join(', ');
 }
 
-function GalleryImage({ image, alt, sizes, className, eager = false, depth = false }) {
+function GalleryImage({ image, alt, sizes, className, eager = false, depth = false, deferred = false }) {
+  const needsSource = depth || deferred;
   return (
-    <img src={depth ? undefined : image.url} data-src={depth ? image.url : undefined}
-      srcSet={depth ? undefined : responsiveSources(image) || undefined}
-      data-srcset={depth ? responsiveSources(image) : undefined}
+    <img src={needsSource ? undefined : image.url} data-src={needsSource ? image.url : undefined}
+      srcSet={needsSource ? undefined : responsiveSources(image) || undefined}
+      data-srcset={needsSource ? responsiveSources(image) : undefined}
       width={image.width} height={image.height} sizes={sizes} alt={alt}
       loading={eager || depth ? 'eager' : 'lazy'} decoding="async" className={className} />
   );
@@ -80,7 +82,7 @@ export function CollectionCard({ collection, photos }) {
   );
 }
 
-export function PhotoCard({ photo, archive = false, category }) {
+export function PhotoCard({ photo, archive = false, category, deferred = false }) {
   const badgeClass = category?.id === 'motion' ? 'text-red-300 border-red-400/35'
     : category?.id === 'film' ? 'text-brass border-brass/35' : 'text-ink/80 border-white/15';
   const year = archive && /^\d{4}$/.test(photo.group) ? photo.group : '';
@@ -96,7 +98,7 @@ export function PhotoCard({ photo, archive = false, category }) {
             {year && <span className="shrink-0 ml-auto px-2.5 py-1 rounded-full bg-base/80 border border-brass/35 text-brass">{year} 年度</span>}
           </div>
         )}
-        <GalleryImage image={photo.image} alt={photo.title} sizes="(min-width: 1024px) min(30vw, 450px), (min-width: 640px) 45vw, calc(100vw - 40px)"
+        <GalleryImage image={photo.image} alt={photo.title} deferred={deferred} sizes="(min-width: 1024px) min(30vw, 450px), (min-width: 640px) 45vw, calc(100vw - 40px)"
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
       </div>
       <div className="p-5 w-full flex items-end justify-between gap-4">
