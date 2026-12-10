@@ -132,6 +132,41 @@ html, body {
   line-height: 0.86;
 }
 
+@media (width < 768px), (pointer: coarse), (pointer: none) {
+  .font-display { font-family: Georgia, 'Songti SC', 'Noto Serif CJK SC', serif; }
+  html, .font-sans { font-family: system-ui, sans-serif; }
+  .font-mono { font-family: ui-monospace, monospace; }
+
+  #hero::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 71%;
+    width: min(44vw, 48svh, 440px);
+    aspect-ratio: 1;
+    transform: translate(-50%, -50%);
+    background: url('/gallery/lens-mobile.webp') center / contain no-repeat;
+    pointer-events: none;
+  }
+}
+
+@media (width < 768px) {
+  #hero::before {
+    top: 34%;
+    left: 50%;
+    width: min(68vw, 35svh);
+  }
+}
+
+#preloader:not([hidden]) {
+  display: flex;
+  animation: intro-exit 320ms cubic-bezier(0.76, 0, 0.24, 1) 1600ms forwards;
+}
+#preloader[data-leaving]:not([hidden]) { animation-delay: 0ms; }
+@keyframes intro-exit {
+  to { transform: translateY(-100%); visibility: hidden; }
+}
+
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 
@@ -205,5 +240,6 @@ html, body {
 .gallery-reduced-motion { scroll-behavior: auto; }
 
 @media (prefers-reduced-motion: reduce) {
+  #preloader:not([hidden]) { display: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

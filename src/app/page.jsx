@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { AnnualSlide, CollectionCard, PhotoCard, FEATURED_YEAR, count, photoBatchSize } from '@/gallery/cards';
+import { AnnualPhotoPreload, AnnualSlide, CollectionCard, PhotoCard, FEATURED_YEAR, count, photoBatchSize } from '@/gallery/cards';
 import { GalleryMotion } from '@/gallery/motion';
+import { GalleryIntro } from '@/gallery/intro';
 import { GalleryStats } from '@/analytics/stats';
 import { analyticsConfigured, recordsVisits } from '@/analytics/store';
 import { contactFields, getContacts } from '@/data/contacts';
@@ -29,6 +30,8 @@ export default async function GalleryPage() {
 
   return (
     <>
+      <AnnualPhotoPreload photo={featured[0]} />
+      <GalleryIntro />
       <canvas id="webgl-stage" aria-hidden="true"></canvas>
       <div id="ambient-aura"></div>
       <div id="grain-layer"></div>

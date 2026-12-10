@@ -1,6 +1,8 @@
 export const FEATURED_YEAR = '2026';
 export const photoBatchSize = 12;
 export const count = (number) => String(number).padStart(2, '0');
+const desktopFrame = '(min-width: 1024px)';
+const annualFrameSizes = '(min-width: 1536px) min(802px, 83svh, 52vw), (min-width: 1024px) and (max-height: 760px) min(674px, 77svh, 52vw), (min-width: 1024px) min(674px, 82svh, 52vw), (min-width: 768px) min(526px, 64svh), min(calc(100vw - 54px), 51svh)';
 
 export function responsiveSources(image) {
   return sourceSet(image.sources || []);
@@ -10,11 +12,23 @@ function sourceSet(sources) {
   return sources.map(({ url, width }) => `${url} ${width}w`).join(', ');
 }
 
-function GalleryImage({ image, alt, sizes, className, eager = false, depth = false, deferred = false }) {
-  const needsSource = depth || deferred;
+function previewSources(image) {
   const sources = image.sources || [];
   const compact = image.previews?.length ? image.previews : sources.filter(({ width }) => width <= 960);
-  const previews = compact.length ? compact : sources.slice(0, 1);
+  return compact.length ? compact : sources.slice(0, 1);
+}
+
+export function AnnualPhotoPreload({ photo }) {
+  if (!photo) return null;
+  const srcset = sourceSet(previewSources(photo.image));
+  if (!srcset) return null;
+  return <link rel="preload" as="image" media="(width < 1024px)" fetchPriority="high"
+    imageSrcSet={srcset} imageSizes={annualFrameSizes} />;
+}
+
+function GalleryImage({ image, alt, sizes, className, eager = false, depth = false, deferred = false }) {
+  const needsSource = depth || deferred;
+  const previews = previewSources(image);
   const previewUrl = previews[0]?.url || image.url;
   const previewSrcset = sourceSet(previews) || undefined;
   const img = (
@@ -26,13 +40,18 @@ function GalleryImage({ image, alt, sizes, className, eager = false, depth = fal
       decoding="async" className={className} />
   );
   const previewMax = Math.max(960, previews.at(-1)?.width ?? 0);
-  const larger = eager || depth ? sources.filter(({ width }) => width > previewMax && width <= 1600) : [];
-  if (!larger.length) return img;
-  const desktopSrcset = sourceSet([...previews, ...larger]);
+  const frame = eager || depth;
+  const larger = frame ? (image.sources || []).filter(({ width }) => width > previewMax && width <= 1600) : [];
+  const source = larger.length ? sourceSet([...previews, ...larger]) : undefined;
+  const phoneTile = !frame && previews.length > 1 && previews[0].width <= 480 ? previewUrl : undefined;
+  if (!source && !phoneTile) return img;
+
+  const srcset = source || phoneTile;
+  const media = source ? desktopFrame : '(max-width: 639px)';
   return (
     <picture className="block h-full w-full">
-      <source media="(min-width: 1024px)" sizes={sizes}
-        srcSet={needsSource ? undefined : desktopSrcset} data-srcset={needsSource ? desktopSrcset : undefined} />
+      <source media={media} sizes={source ? sizes : undefined}
+        srcSet={needsSource ? undefined : srcset} data-srcset={needsSource ? srcset : undefined} />
       {img}
     </picture>
   );
@@ -48,7 +67,7 @@ export function AnnualSlide({ photo, index }) {
             data-cursor="view" data-cursor-text="EXIF" data-photo-id={photo.id} aria-label={photo.title} tabIndex={index ? -1 : 0}>
             <div className="relative w-full h-full overflow-hidden rounded-[4px] bg-panel">
               <GalleryImage image={photo.image} alt={photo.title}
-                sizes="(min-width: 1536px) min(802px, 83svh, 52vw), (min-width: 1024px) and (max-height: 760px) min(674px, 77svh, 52vw), (min-width: 1024px) min(674px, 82svh, 52vw), (min-width: 768px) min(526px, 64svh), min(calc(100vw - 54px), 51svh)"
+                sizes={annualFrameSizes}
                 eager={index === 0} depth={index > 0} className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
               <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent pointer-events-none" />
             </div>

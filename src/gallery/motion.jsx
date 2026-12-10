@@ -12,12 +12,13 @@ const get = (id) => document.getElementById(id);
 const all = (selector) => [...document.querySelectorAll(selector)];
 const wideNavigation = '(min-width: 768px)';
 const desktopPointer = '(min-width: 1024px) and (pointer: fine)';
+const desktopPresentation = '(min-width: 768px) and (pointer: fine)';
 
 function activateImage(container) {
   const image = container.querySelector('img[data-src]');
   if (!image) return;
-  const desktop = container.querySelector('source[data-srcset]');
-  if (desktop) desktop.srcset = desktop.dataset.srcset;
+  const source = container.querySelector('source[data-srcset]');
+  if (source) source.srcset = source.dataset.srcset;
   if (image.dataset.srcset) image.srcset = image.dataset.srcset;
   image.src = image.dataset.src;
   delete image.dataset.src;
@@ -424,7 +425,8 @@ export function GalleryMotion({ details, analyticsEnabled }) {
     const { signal } = controller;
     const listen = (target, event, handler) => target.addEventListener(event, handler, { signal });
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lenis = reduced ? null : new Lenis({
+    const desktop = matchMedia(desktopPresentation);
+    const lenis = reduced || !desktop.matches ? null : new Lenis({
       duration: 1.1,
       easing: (time) => Math.min(1, 1.001 - Math.pow(2, -10 * time)),
       smoothWheel: true,
@@ -458,7 +460,7 @@ export function GalleryMotion({ details, analyticsEnabled }) {
         ScrollTrigger.refresh();
       }, 200);
     });
-    textureGrain();
+    if (desktop.matches) textureGrain();
 
     const context = gsap.context(() => {
       const nav = get('navbar');
@@ -468,7 +470,7 @@ export function GalleryMotion({ details, analyticsEnabled }) {
 
       let lensRequested = false;
       function loadLens() {
-        if (lensRequested || saveData || !stage.isVisible || (firstPhoto && !firstPhoto.complete)) return;
+        if (lensRequested || !desktop.matches || saveData || !stage.isVisible || (firstPhoto && !firstPhoto.complete)) return;
         lensRequested = true;
         import('./lens').then(async ({ initLens }) => {
           const fonts = ['400 22px "Space Mono"', '700 24px "Space Mono"'];
@@ -478,7 +480,7 @@ export function GalleryMotion({ details, analyticsEnabled }) {
       }
       function updateLens(progress) {
         stage.scrollProgress = reduced ? 0 : progress;
-        stage.isVisible = progress < 0.99;
+        stage.isVisible = desktop.matches && progress < 0.99;
         canvas.style.visibility = stage.isVisible ? 'visible' : 'hidden';
         if (!stage.isVisible) return;
         stage.wake?.();
@@ -490,9 +492,14 @@ export function GalleryMotion({ details, analyticsEnabled }) {
       });
       updateLens(heroTrigger.progress);
       function loadPhotoEnhancements() {
+        if (!desktop.matches) return;
         import('./chinese-fonts').catch(() => {});
         loadLens();
       }
+      listen(desktop, 'change', () => {
+        updateLens(heroTrigger.progress);
+        loadPhotoEnhancements();
+      });
       if (firstPhoto && !firstPhoto.complete) {
         listen(firstPhoto, 'load', loadPhotoEnhancements);
         listen(firstPhoto, 'error', loadPhotoEnhancements);
@@ -564,8 +571,9 @@ export function GalleryMotion({ details, analyticsEnabled }) {
       listen(get('back-top'), 'click', () => scrollTo(0, 1.2));
       cleanDialogs = initDialogs(details, { listen, lenis, reduced, navigate, analyticsEnabled });
       desktopMedia.add(desktopPointer, () => initDesktopPointer(stage, reduced));
-      intro(reduced);
+      if (desktop.matches) intro(reduced);
     });
+    document.dispatchEvent(new Event('lleo:gallery-ready'));
 
     return () => {
       controller.abort();
